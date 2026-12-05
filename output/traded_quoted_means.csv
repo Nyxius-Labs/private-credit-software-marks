@@ -1,0 +1,25 @@
+window,p,group,units,borrowers,dmark_w,dmark_med
+2025Q1 to 2025Q4,2025-03-31,non_software_unquoted,2845,2192,-0.83,0.0
+2025Q1 to 2025Q4,2025-03-31,non_software_quoted,210,197,0.514,0.637
+2025Q1 to 2025Q4,2025-03-31,software_unquoted,789,416,-0.625,0.0
+2025Q1 to 2025Q4,2025-03-31,software_quoted,63,45,-0.597,0.509
+2025Q2 to 2025Q4,2025-06-30,non_software_unquoted,3138,2394,-0.38,0.0
+2025Q2 to 2025Q4,2025-06-30,non_software_quoted,228,213,-0.521,0.173
+2025Q2 to 2025Q4,2025-06-30,software_unquoted,836,443,-0.457,0.0
+2025Q2 to 2025Q4,2025-06-30,software_quoted,68,49,-1.248,-0.012
+2025Q3 to 2025Q4,2025-09-30,non_software_unquoted,3363,2559,-0.239,0.0
+2025Q3 to 2025Q4,2025-09-30,non_software_quoted,241,224,-0.053,0.181
+2025Q3 to 2025Q4,2025-09-30,software_unquoted,895,471,-0.272,0.0
+2025Q3 to 2025Q4,2025-09-30,software_quoted,76,52,-0.872,0.006
+2026Q1 vs 2025Q4,2026-03-31,non_software_unquoted,3478,2653,-0.314,0.0
+2026Q1 vs 2025Q4,2026-03-31,non_software_quoted,251,236,-2.594,-0.796
+2026Q1 vs 2025Q4,2026-03-31,software_unquoted,925,479,-1.743,-1.001
+2026Q1 vs 2025Q4,2026-03-31,software_quoted,73,55,-7.975,-5.972
+2026Q2 vs 2025Q4,2026-06-30,non_software_unquoted,3313,2525,-0.738,0.0
+2026Q2 vs 2025Q4,2026-06-30,non_software_quoted,225,216,-2.451,-0.549
+2026Q2 vs 2025Q4,2026-06-30,software_unquoted,903,461,-2.952,-1.251
+2026Q2 vs 2025Q4,2026-06-30,software_quoted,67,52,-11.769,-7.004
+2026Q3 vs 2025Q4,2026-09-30,non_software_unquoted,3137,2396,-1.016,0.0
+2026Q3 vs 2025Q4,2026-09-30,non_software_quoted,211,203,-0.655,-0.47
+2026Q3 vs 2025Q4,2026-09-30,software_unquoted,871,442,-1.303,-0.882
+2026Q3 vs 2025Q4,2026-09-30,software_quoted,62,48,-9.013,-2.653

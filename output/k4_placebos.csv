@@ -1,0 +1,10 @@
+test,n,b,se,note
+fake shock 2025Q2 to 2025Q3,4501,-0.008,0.137,targeted vs non-software
+fake shock 2025Q1 to 2025Q2,4329,0.28,0.146,targeted vs non-software
+fake shock 2025Q3 to 2025Q4,4575,-0.307,0.309,targeted vs non-software
+"placebo sectors vs other non-software, 2025Q4 to 2026Q1",3729,0.016,0.196,AI should not touch
+"placebo sectors vs other non-software, 2025Q4 to 2026Q3",3348,-0.058,0.328,AI should not touch
+"second vs first lien, software borrowers, 2025Q4 to 2026Q1",1028,-11.107,2.325,30 second-lien units
+"second vs first lien, non-software, 2025Q4 to 2026Q1",3866,-2.125,0.899,137 second-lien units
+"second vs first lien, software borrowers, 2025Q4 to 2026Q3",961,-14.836,4.421,28 second-lien units
+"second vs first lien, non-software, 2025Q4 to 2026Q3",3442,-2.735,1.837,94 second-lien units

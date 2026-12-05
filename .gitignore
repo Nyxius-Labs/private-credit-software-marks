@@ -1,0 +1,14 @@
+data/raw/
+__pycache__/
+*.pyc
+*.zip
+*.err
+# LaTeX build files (compile on Overleaf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+# large intermediates (> 50 MB) would go here; none at present
+notes/

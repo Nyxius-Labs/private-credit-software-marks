@@ -1,0 +1,63 @@
+category,ticker,firm,note
+devtools,GTLB,GitLab,code hosting and DevOps
+devtools,TEAM,Atlassian,Jira/Bitbucket developer workflow
+devtools,FROG,JFrog,software supply chain
+devtools,DT,Dynatrace,observability for developers
+rpa,PATH,UiPath,robotic process automation
+rpa,APPN,Appian,low-code process automation
+rpa,PEGA,Pegasystems,workflow automation
+legal,TRI,Thomson Reuters,Westlaw / legal research
+legal,RELX,RELX,LexisNexis
+legal,WTKWY,Wolters Kluwer (ADR),legal and tax information
+legal,LZ,LegalZoom,consumer legal services
+legal,LAW,CS Disco,e-discovery
+findata,FDS,FactSet,financial data terminals
+findata,SPGI,S&P Global,market intelligence
+findata,MSCI,MSCI,index and analytics
+findata,MORN,Morningstar,investment research
+findata,MCO,Moody's,ratings and analytics
+crm_support,CRM,Salesforce,CRM
+crm_support,HUBS,HubSpot,SMB CRM and marketing
+crm_support,FIVN,Five9,contact center
+crm_support,NICE,NICE,contact center
+crm_support,FRSH,Freshworks,customer support desk
+design,ADBE,Adobe,creative software
+design,FIG,Figma,design (listed 2025-07-31)
+design,WIX,Wix,website builder
+design,GETY,Getty Images,stock imagery
+lifesci,VEEV,Veeva,life-sciences CRM and data
+lifesci,CERT,Certara,biosimulation software
+lifesci,IQV,IQVIA,clinical data and analytics
+security,CRWD,CrowdStrike,endpoint security
+security,PANW,Palo Alto Networks,network security
+security,ZS,Zscaler,cloud security
+security,FTNT,Fortinet,network security
+security,S,SentinelOne,endpoint security
+security,OKTA,Okta,identity
+education,CHGG,Chegg,homework help
+education,DUOL,Duolingo,language learning
+education,COUR,Coursera,online courses
+booking,BKNG,Booking Holdings,online travel
+booking,EXPE,Expedia,online travel
+booking,TRIP,Tripadvisor,travel reviews and booking
+booking,ETSY,Etsy,marketplace
+games,RBLX,Roblox,game platform
+games,U,Unity,game engine
+games,TTWO,Take-Two,game publisher
+games,EA,Electronic Arts,game publisher
+analytics,SNOW,Snowflake,data warehouse
+analytics,DDOG,Datadog,monitoring analytics
+analytics,PLTR,Palantir,analytics platform
+hr,WDAY,Workday,HR software
+hr,ADP,ADP,payroll
+hr,PAYC,Paycom,payroll
+accounting,INTU,Intuit,tax and accounting
+accounting,BL,BlackLine,accounting software
+accounting,HRB,H&R Block,tax preparation
+broad_saas,NOW,ServiceNow,enterprise workflow
+broad_saas,MNDY,monday.com,work management
+broad_saas,ASAN,Asana,work management
+broad_saas,DOCU,DocuSign,agreements
+broad_saas,ZM,Zoom,collaboration
+broad_saas,BOX,Box,content management
+broad_saas,SMAR,Smartsheet,work management (taken private Jan 2025)

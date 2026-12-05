@@ -1,0 +1,4 @@
+sector,borrowers,borrowers_matched,borrowers_matched_loose,fv_bn,fv_matched_bn,fv_matched_loose_bn,units,units_matched,share_borrowers,share_fv,share_fv_loose
+non_software,3041,331,363,133.9579,9.7353,11.5252,3927,384,0.1088,0.0727,0.086
+software,562,66,69,51.9576,4.0894,4.1042,1056,105,0.1174,0.0787,0.079
+all,3603,397,432,185.9156,13.8247,15.6295,4983,489,0.1102,0.0744,0.0841
