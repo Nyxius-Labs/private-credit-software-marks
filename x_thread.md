@@ -44,4 +44,5 @@ And lenders changed nothing else: spreads on new software loans −4.0 bp vs oth
 
 So private credit responded to the AI shock through its marks, and those marks followed the market only where there was a market price to copy.
 
+Write-up: https://nyxius.io/blog/private-credit-software/
 Paper, code and data: https://github.com/Nyxius-Labs/private-credit-software-marks
