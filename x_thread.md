@@ -1,48 +1,44 @@
-# X thread: how private credit marked its software loans
+# X thread: private credit marks without market prices
 
-Attach `figures/portfolio/fig1_headline_software_marks.png` (1200×675) to post 1 and `figures/portfolio/fig5_quoted_vs_unquoted.png` to post 3. Every post is under 280 characters, counting the link as 23.
+Attach `figures/portfolio/fig0_headline_marks_without_prices.png` (1200×675) to post 1 and `figures/portfolio/fig5_quoted_vs_unquoted.png` to post 4. Every post is under 280 characters, counting each link as 23.
 
 **1/6**
 
-Software stocks fell 24% in Q1 2026 on AI fears. What did private credit do with its software loans?
+Private credit funds value their own loans. How closely do those values follow the market?
 
-I parsed 86,463 loan positions from 27 BDCs' SEC filings.
+I parsed 175,299 loan positions from 27 BDCs' SEC filings, 2022-2026, and matched them to loan prices that bank-loan funds report.
 
-Software loan marks fell 2.0 cents per dollar of face value. Other loans: 0.5 cents.
-
-[image: fig1_headline_software_marks.png]
+[image: fig0_headline_marks_without_prices.png]
 
 **2/6**
 
-Is 2 cents too little? Some of these borrowers have loans that trade, and bank-loan funds report their prices to the SEC.
+Where a loan has a market price, BDCs use it. Their marks move one for one with the funds' prices (slope 1.00 over 16 quarters).
 
-Where a price existed, BDCs used it: fund prices fell 9.4 cents, BDC marks on the same borrowers 10.1.
+Even a second loan to the same borrower that doesn't trade moves with the quoted one.
 
 **3/6**
 
-But only 7.9% of BDC software lending has a market price.
+Where there's no price, which is 9 in 10 dollars, marks barely follow the loan market.
 
-In the same BDCs, quoted software loans fell 8.0 cents in Q1. Unquoted ones fell 1.7.
-
-Net of other loans, the private software markdown was about a fifth of the market's, and it hadn't caught up by Q3.
-
-[image: fig5_quoted_vs_unquoted.png]
+Loan prices rose 3.2 cents in 2023-24, fell 1.7 in the 2025 tariff quarter, fell 2.9 in Q1 2026. Unquoted marks: slope 0.04. No catch-up later either.
 
 **4/6**
 
-It's software as a whole, not the niches AI launches named: median −1.09 cents for targeted, −1.06 for other software.
+The AI selloff in software is a sector test. In the same BDCs, quoted software loans were marked down 5.3 cents more than other loans in Q1 2026; unquoted ones 1.0.
 
-A Merton model also says ~1/6, but only at one calibration. At a 50-75 bp credit spread it predicts −3 to −4 cents.
+Ratio 0.18 (95% CI 0.07-0.34). Still ~0.17 in September.
+
+[image: fig5_quoted_vs_unquoted.png]
 
 **5/6**
 
-The stock market moved faster. In Q1 the average listed BDC's share price returned −8.6%. Their reported NAVs returned 0.0%.
+Quoted and unquoted loans differ. Reweighted to match on size, spread, PIK and starting mark, the ratio is 0.41 (0.19-0.75). Still far from 1.
 
-And lenders changed nothing else: spreads on new software loans −4.0 bp vs other loans (SE 4.4); software's share of new borrowers −2.1 pp (SE 3.6).
+Listed vs non-traded, leverage, software share: none explain who lagged.
 
 **6/6**
 
-So private credit responded to the AI shock through its marks, and those marks followed the market only where there was a market price to copy.
+So a BDC's NAV is market prices on a tenth of the book and a slow estimate on the rest.
 
 Write-up: https://nyxius.io/blog/private-credit-software/
 Paper, code and data: https://github.com/Nyxius-Labs/private-credit-software-marks

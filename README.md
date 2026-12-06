@@ -1,61 +1,65 @@
-# How private credit marked its software loans
+# Private credit marks without market prices
 
-A loan-level panel of 27 business development companies (BDCs), built by parsing the XBRL and HTML schedules of investments in their SEC filings, 2025 Q1 to 2026 Q3, matched to the loan prices that bank-loan mutual funds, ETFs and closed-end funds report on SEC Form N-PORT. It asks how private lenders valued their software loans after the early-2026 AI product launches hit software stocks, and benchmarks those marks against market prices of loans.
+A loan-level panel of 27 business development companies (BDCs), built by parsing the XBRL and HTML schedules of investments in their SEC filings from 2022 Q3 to 2026 Q3, matched to the loan prices that bank-loan mutual funds, ETFs and closed-end funds report on SEC Form N-PORT. It asks how closely BDC loan marks follow the market, for loans with and without a market price, and uses the early-2026 software selloff after AI product launches as a sector test.
 
 - Paper: [`paper/main.tex`](paper/main.tex) (LaTeX; compile on Overleaf or with `pdflatex main && bibtex main && pdflatex main && pdflatex main`)
-- Article: [`writeup.md`](writeup.md); thread: [`x_thread.md`](x_thread.md)
+- Article: [`writeup.md`](writeup.md); thread: [`x_thread.md`](x_thread.md); blog post: https://nyxius.io/blog/private-credit-software/
 
 ## Headline result
 
-In 2026 Q1, first-lien software loans were marked down **2.0 cents per dollar of face value**, against **0.5 cents** for other loans, while the IGV software ETF fell 24%.
+- **Where a loan has a market price, BDCs use it.** Quoted BDC marks move one for one with the funds' prices of the same loans: slope 1.00 over 16 quarters (non-software), 0.93 (SE 0.04) for software loans in the 2026 shock quarter.
+- **Where it has none (about 9 in 10 dollars), marks barely follow the loan market.** Over 16 quarters the slope of unquoted marks on fund price changes is 0.04 (95% interval −0.14 to 0.12); with one lag, 0.16. Loan prices rose 3.2 cents from 2022 Q3 to 2024 Q2; unquoted marks moved −0.3.
+- **A sector shock moved unquoted marks, by about a fifth.** In 2026 Q1, net of other loans in the same BDCs, software loans were marked down 5.27 cents if quoted and 0.98 if unquoted: a ratio of 0.18 (borrower bootstrap 0.07 to 0.34; wild bootstrap by BDC 0.10 to 0.29). It was 0.15 in Q2 and 0.17 in Q3: no catch-up. Reweighting unquoted loans to look like quoted ones gives 0.41 (0.19 to 0.75).
 
-- **Where a loan had a market price, BDCs used it.** For the 66 software borrowers whose loans bank-loan funds also price, fund prices fell 9.41 cents in Q1 and BDC marks on the same borrowers 10.08; the slope of one on the other is 0.93 (SE 0.04).
-- **Where it had none (92% of software lending), marks moved about a fifth as much.** Within the same BDCs, net of non-software loans, the Q1 software markdown was 5.27 cents on quoted loans and 0.98 on unquoted loans: a ratio of 0.18 (bootstrap 95% interval 0.08 to 0.38). It stayed near that level in Q2 (0.15) and Q3 (0.17).
-- **Nothing else changed.** Spreads on new software loans and software's share of new borrowers did not move; listed BDC shares fell 8.6% while NAVs were flat.
+![Loan prices and BDC marks, 2022 to 2026](figures/portfolio/fig0_headline_marks_without_prices.png)
 
-![Quoted vs unquoted software loans](figures/portfolio/fig5_quoted_vs_unquoted.png)
-
-| Result (2026 Q1 unless noted) | Estimate | Source file |
+| Result | Estimate | Source file |
 |---|---|---|
+| Quoted BDC marks on fund price, 16 quarters (non-software) | slope 1.00 | `output/long_marketwide.csv` |
+| Unquoted BDC marks on fund price, 16 quarters | slope 0.04 (−0.14 to 0.12); with a lag 0.16 (−0.04 to 0.32) | `output/long_marketwide.csv` |
+| Same borrower, 2026 Q1 software: fund price vs BDC mark | −9.41 ¢ vs −10.08 ¢; slope 0.93 (SE 0.04) | `output/traded_passthrough.csv` |
+| Other tranche of a quoted borrower vs the fund-held tranche (20 pairs) | −6.43 ¢ vs −5.57 ¢ | `output/long_same_borrower.csv` |
+| Software markdown, quoted vs unquoted, same BDC, 2026 Q1 | −5.27 ¢ (SE 0.99) vs −0.98 ¢ (SE 0.30); ratio 0.18 | `output/traded_quoted_did.csv`, `output/long_inference.csv` |
+| Ratio, reweighted (entropy balancing) | 0.41 (0.19 to 0.75) | `output/long_reweighted.csv` |
+| Pre-trends, 13 quarters back to 2022 Q3 | none significant | `output/long_event.csv` |
+| Non-traded / internal / software share / leverage interactions | +0.82 (ASIF only; −0.28 without), +0.55, +0.08, −0.01 | `output/long_heterogeneity.csv` |
+| Unquoted software loans down ≥5 ¢ in Q1: below 80 ¢ by Q3 | 37% (vs 3% for 1–5 ¢) | `output/long_outcomes.csv` |
 | Software vs non-software mark change, same BDC | −1.30 ¢ (SE 0.29) | `output/k2_did.csv` |
-| Same borrower: fund price vs BDC mark, software | −9.41 ¢ vs −10.08 ¢; slope 0.93 (SE 0.04) | `output/traded_changes.csv`, `output/traded_passthrough.csv` |
-| Software markdown, quoted vs unquoted loans, same BDC | −5.27 ¢ (SE 0.99) vs −0.98 ¢ (SE 0.30) | `output/traded_quoted_did.csv` |
-| BDC software lending with a fund price (end-2025) | 66 of 562 borrowers; 7.9% of value | `output/traded_match.csv` |
-| Actual / Merton markdown, median across 12 targeted categories (300 bp calibration; depends on calibration) | 0.16 | `output/k3_merton_vs_actual.csv` |
-| Average listed BDC: share price vs NAV total return | −8.6% vs 0.0% | `output/k3_bdc_regressions.csv` |
-| New-loan spreads, software vs other (25,771 new tranches) | −4.0 bp (SE 4.4) | `output/spreads_k1_did.csv` |
-| Software share of new borrowers (9 BDCs) | −2.1 pp (SE 3.6) | `output/spreads_k2.log` |
+| New-loan spreads, software vs other (46,512 new tranches) | −8.1 bp (SE 5.0) | `output/spreads_k1_did.csv` |
+| Listed BDC share price vs NAV total return, 2026 Q1 | −8.6% vs 0.0% | `output/k3_bdc_regressions.csv` |
+| Actual / Merton markdown (secondary; depends on calibration) | median 0.16 | `output/k3_merton_vs_actual.csv` |
 
 ## How to reproduce
 
 Requires Python 3.11+ with pandas, numpy, scipy, statsmodels and matplotlib (`pip install pandas numpy scipy statsmodels matplotlib`).
 
 ```bash
-make results         # all estimates, tables and figures from the derived data in data/ (offline, about 2 minutes)
+make results         # all estimates, tables and figures from the derived data in data/ (offline, about 10 minutes)
 make paper-numbers   # paper/numbers.tex and paper/tab_*.tex from output/
-make fetch           # re-download everything into data/raw/ (network; about 30 minutes the first time)
-make build           # re-parse data/raw/ into data/positions.csv.gz, data/borrower_class.csv, data/nport_loans.csv.gz
+make fetch           # re-download everything into data/raw/ (network; about an hour the first time)
+make build           # re-parse data/raw/ into data/positions.csv.gz, borrower_class.csv, nport_loans.csv.gz, bdc_chars.csv
 ```
 
-`make results` needs only files that are in the repository; it was checked on 2026-12-05 by running it in a copy without `data/raw/`, which reproduced every file in `output/` and `paper/` byte for byte. `make fetch` and `make build` rebuild the derived data from the SEC; the raw downloads (about 330 MB) are not in the repository.
+`make results` needs only files in the repository (`data/positions.csv.gz`, `data/borrower_class.csv`, `data/nport_loans.csv.gz`, `data/bdc_chars.csv`, `data/prices_derived.csv` and the small hand-made files in `data/`). The parser intermediates `data/holdings_*.csv.gz` and the raw downloads in `data/raw/` (about 600 MB) are not committed; `make fetch && make build` rebuilds them. Bootstraps use fixed seeds.
 
 **SEC User-Agent.** `www.sec.gov` refuses automated requests without a contact in the User-Agent. The fetch scripts read it from the first line of `~/.config/sec/ua` (a project name followed by a contact email address) and fall back to `research-pilot/0.1` if the file is missing; the value is never printed. Requests are capped at 4 per second.
 
 ## Method in brief
 
 - **Marks.** A unit is one BDC × borrower × lien class with US-dollar par; the mark is 100 × fair value / par. Borrowers are matched across BDCs and quarters by a normalized name key (`code/build_panel.py`).
-- **Software.** "Software" appears in the borrower's industry label, description or name in any filing (`data/CLASSIFY_RULE.md`, fixed before any mark was computed). The 112 largest software borrowers are hand-coded to AI-launch categories (`data/hand_codes.csv`); this "AI-targeted" split is a secondary result and does not separate from other software.
-- **Market prices** (`code/fetch_nport.py`, `code/benchmark_traded.py`). N-PORT-P filings of 41 bank-loan funds; the 14 whose fiscal quarters end on calendar quarter-ends give prices on the same dates as the BDC marks. A fund price is value / principal for a US-dollar loan; changes use the same fund's same loan (CUSIP) at both dates. Borrowers are matched to the BDC panel on the same name key.
-- **Comparisons.** Changes in marks are regressed on group dummies with BDC fixed effects (one window at a time, so BDC × window), standard errors clustered by borrower.
-- **Merton benchmark** (secondary). `D = V − E`, `E = V·N(d1) − F·e^(−rT)·N(d2)`, `F = L·e^(rT)`; markdown `98 × [D(1 + R_A)/D(1) − 1]` with `R_A` = 0.9 × the peer basket's equity return; T = 5, r = 4%, L = 0.45, σ = 0.41. The answer depends on L and σ (`output/merton_sensitivity.csv`).
+- **Software.** "Software" appears in the borrower's industry label, description or name (`data/CLASSIFY_RULE.md`, fixed before any mark was computed). The 112 largest software borrowers are hand-coded to AI-launch categories (`data/hand_codes.csv`); this "AI-targeted" split does not separate from other software.
+- **Market prices** (`code/fetch_nport.py`, `code/benchmark_traded.py`). N-PORT-P filings of 41 bank-loan funds, 2022 to 2026; the 14 whose fiscal quarters end on calendar quarter-ends give prices on the same dates as the BDC marks. A price change always uses the same fund's same loan at both dates. A borrower is quoted if a fund prices it at the start of the window.
+- **Comparisons** (`code/benchmark_traded.py`, `code/long_panel.py`). Mark changes on software × quoted dummies with BDC fixed effects, standard errors clustered by borrower; ratio = unquoted / quoted software effect. Intervals from borrower, BDC and wild (Webb) bootstraps. Market-wide test: time-series slope of par-weighted quarterly mark changes on fund price changes, non-software loans, same BDCs. Reweighting by entropy balancing on size, spread, starting mark, PIK, age and number of lenders.
+- **BDC traits** (`code/bdc_chars.py`). Non-traded, internal management, software share, leverage (liabilities / net assets at 2025 Q4). Five more non-traded BDCs (HLEND, OCIC, ADS, ASIF, GCRED; 2025 Q1 to 2026 Q3) are used only for this test.
+- **Merton benchmark** (secondary). `D = V − E`, `E = V·N(d1) − F·e^(−rT)·N(d2)`, `F = L·e^(rT)`; markdown `98 × [D(1 + R_A)/D(1) − 1]`; T = 5, r = 4%, L = 0.45, σ = 0.41.
 
 ## Data sources
 
 | Data | Source | Count |
 |---|---|---|
-| BDC schedules of investments (10-Q, 10-K) | SEC EDGAR: XBRL instances and inline HTML | 189 filings, 188 parsed; 86,463 position rows |
-| Loan fund holdings | SEC EDGAR: Form N-PORT-P (`primary_doc.xml`) | 41 funds, 298 filings; 14 funds used |
-| NAV per share | SEC XBRL companyconcept (`NetAssetValuePerShare`) | 27 BDCs |
+| BDC schedules of investments (10-Q, 10-K) | SEC EDGAR: XBRL instances and inline HTML | 459 filings, 453 parsed; 175,299 position rows (27 BDCs, 2022 Q3 to 2026 Q3) plus 5 non-traded BDCs for 2025–2026 |
+| Loan fund holdings | SEC EDGAR: Form N-PORT-P (`primary_doc.xml`) | 41 funds, 781 filings; 14 funds used |
+| NAV per share, balance sheets | SEC XBRL | 27 BDCs (+5) |
 | Listed peer and BDC prices | Yahoo chart endpoint (unofficial) | 63 peers plus IGV, SPY, BIZD, BDC stocks |
 | AI launch categories, peer map | `data/events.csv`, `data/exposure_map.csv` | 12 targeted categories |
 
@@ -68,14 +72,18 @@ Only quarter-end prices, dividends and 2025 volatilities derived from the Yahoo 
 ├── code/
 │   ├── fetch_sec.py, fetch_nav.py, fetch_prices.py, fetch_nport.py   downloads (network) and N-PORT parsing
 │   ├── parse_xbrl.py, parse_htm.py, build_panel.py, classify.py      BDC panel and software classification
-│   ├── analysis.py                 marks, within-BDC comparisons, Merton benchmark, BDC price vs NAV
+│   ├── bdc_chars.py                BDC balance sheets and traits
+│   ├── analysis.py                 marks, within-BDC comparisons, Merton benchmark, BDC price vs NAV (2025-2026)
 │   ├── benchmark_traded.py         fund-price benchmark: match rates, same-borrower and quoted-vs-unquoted tests
+│   ├── long_panel.py               2022-2026 panel: market-wide test, event study, inference, reweighting,
+│   │                               same-borrower tranches, BDC traits, outcomes, industry test (appendix)
 │   ├── k1_new_loan_spreads.py, k2_quantity.py   new-loan spreads and lending mix
 │   ├── make_paper_figures.py, make_portfolio_figures.py, export_numbers.py
+│   ├── blog_figures.py, svg_preview.py         dark inline SVGs for the blog, with PNG previews
 │   └── scoop_check.py, scoop_check2.py          literature search used to position the paper
-├── data/                    derived inputs (positions, classification, fund loans, prices); data/raw/ is not tracked
-├── output/                  results.md, traded_results.md and every CSV/log the paper quotes
-├── figures/                 working charts; figures/portfolio/ holds the charts used in writeup.md
+├── data/                    derived inputs (positions, classification, fund loans, BDC traits, prices); data/raw/ not tracked
+├── output/                  results.md, traded_results.md, long_results.md and every CSV/log the paper quotes
+├── figures/                 working charts; portfolio/ for writeup.md, blog/ for the blog SVGs
 ├── paper/                   main.tex, refs.bib, numbers.tex and tab_*.tex (generated), figs/ (PDF and PNG)
 ├── writeup.md, x_thread.md
 └── LICENSE (MIT, code), LICENSE-text.md (CC BY 4.0, text and figures)
@@ -83,12 +91,12 @@ Only quarter-end prices, dividends and 2025 volatilities derived from the Yahoo 
 
 ## Limits
 
-- One shock and seven quarters; three pre-shock quarters.
-- Only 7.9% of BDC software lending has a market price. The "about a fifth" compares quoted and unquoted loans in the same BDCs, not the same loan; they moved together during 2025.
-- Matching is by name; BDCs do not report CUSIPs or LEIs for most loans. Matched marks and prices agree to within a cent for 87% of software units, so false matches are rare.
-- AI-targeted and other software move alike (medians −1.09 and −1.06 cents); the targeted average leans on a few names.
-- The Merton comparison depends on calibration: from −1.2 to −11.5 cents across the 12 calibrations in `output/merton_sensitivity.csv`.
-- Non-USD loans excluded; non-accrual status is rarely tagged; about 3% of rows lack a lien class.
+- Quoted and unquoted loans are different borrowers. Pre-trends over 13 quarters and reweighting limit the concern; reweighting raises the ratio from 0.18 to 0.41. The same-borrower evidence covers 20 pairs.
+- XBRL tagging starts in 2022 Q3, after most of the 2022 fall in loan prices (about 5 cents in 2022 Q2), so the fall itself is not observed.
+- The industry-level pass-through test (`output/long_passthrough*.csv`, appendix) has no power: before 2026 even quoted loans do not load on their industry index (0.00, SE 0.09).
+- The non-traded difference comes from one fund (ASIF); no BDC trait explains who lagged.
+- Matching is by name; BDCs do not report CUSIPs for most loans. Matched marks and prices agree to within a cent for 87% of software units. Missed matches put some quoted loans in the unquoted group.
+- Non-USD loans excluded; non-accrual status is rarely tagged.
 
 ## License
 
