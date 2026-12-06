@@ -4,7 +4,7 @@ import pathlib
 import pandas as pd, numpy as np, statsmodels.formula.api as smf
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 P=str(ROOT/'data')+'/'
-d=pd.read_csv(P+'positions.csv.gz'); c=pd.read_csv(P+'borrower_class.csv')
+d=pd.read_csv(P+'positions.csv.gz'); d=d[~d.ticker.isin(['HLEND','OCIC','ADS','ASIF','GCRED'])]; c=pd.read_csv(P+'borrower_class.csv')
 d=d[(d.lien=='first_lien')&d.usd_par&d.spread.between(0.01,0.15)].copy()
 d=d.merge(c[['bkey','software','targeted','placebo_sector']],on='bkey',how='left')
 d['software']=d.software.fillna(False).astype(bool)

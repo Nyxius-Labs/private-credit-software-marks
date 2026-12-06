@@ -4,6 +4,8 @@ import pathlib
 import pandas as pd, numpy as np, statsmodels.formula.api as smf
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 d=pd.read_csv(ROOT/'data/positions.csv.gz')
+d=d[~d.ticker.isin(['HLEND','OCIC','ADS','ASIF','GCRED'])]  # non-traded BDCs added only for long_panel.py
+d=d[d.period>='2025-03-31']  # most BDCs print industry headers every quarter only in this window
 d['q']=pd.PeriodIndex(pd.to_datetime(d.period),freq='Q')
 h=d.hdr1.str.lower()
 d['sw_hdr']=h.str.contains('software')

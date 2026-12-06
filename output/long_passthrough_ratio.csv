@@ -1,0 +1,5 @@
+sample,ratio_contemp,lo_contemp,hi_contemp,ratio_cum,lo_cum,hi_cum,lo_cum_cell,hi_cum_cell,b0_u,b0_q,cum_u,cum_q
+"all quarters, all industries",0.173,0.079,0.289,0.027,-0.142,0.19,-0.961,0.4,0.096,0.554,0.014,0.528
+before 2026 (no AI shock),-371.715,-8.76,12.131,-0.538,-6.337,10.921,-5.404,5.808,0.063,-0.0,-0.075,0.14
+"non-software industries, all quarters",0.243,-0.032,0.77,-0.263,-1.988,0.122,-3.605,2.388,0.061,0.252,-0.075,0.284
+"non-software, before 2026",2.122,-9.306,33.305,-0.334,-3.21,6.943,-6.558,5.751,0.071,0.034,-0.05,0.15

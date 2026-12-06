@@ -1,0 +1,10 @@
+characteristic,loans,n,b_sw,se_sw,b_interaction,se_interaction
+non_traded,unquoted,5697,-0.989,0.322,0.818,0.329
+non_traded,quoted,702,-5.106,1.877,0.171,1.721
+internal,unquoted,4403,-0.997,0.317,0.55,0.519
+sw_share,unquoted,4403,-1.006,0.382,0.079,0.38
+sw_share,quoted,324,-2.984,2.099,-3.529,2.897
+leverage,unquoted,4403,-0.96,0.295,-0.01,0.321
+leverage,quoted,324,-4.728,2.006,0.469,1.241
+"non_traded, without ASIF",unquoted,5133,-0.989,0.323,-0.275,0.349
+"non_traded, BCRED only",unquoted,4403,-0.989,0.323,0.281,0.496

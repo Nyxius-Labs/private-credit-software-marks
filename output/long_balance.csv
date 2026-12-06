@@ -1,0 +1,13 @@
+sector,covariate,quoted,unquoted,unquoted_reweighted
+non_software,log_par,16.108,16.479,16.108
+non_software,spread_bp,319.631,529.816,319.631
+non_software,mark_0,97.792,96.362,97.792
+non_software,pik0,0.032,0.129,0.032
+non_software,age_q,7.231,7.302,7.231
+non_software,n_holders,1.155,1.774,1.155
+software,log_par,16.591,16.865,16.591
+software,spread_bp,353.38,515.076,353.38
+software,mark_0,96.801,98.089,96.801
+software,pik0,0.0,0.154,0.0
+software,age_q,6.603,7.274,6.603
+software,n_holders,1.74,3.364,1.74

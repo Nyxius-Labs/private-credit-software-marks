@@ -1,0 +1,5 @@
+method,ratio,lo,hi,b_unquoted,b_quoted
+"borrower-cluster bootstrap (2,000 draws)",0.185,0.073,0.344,-0.977,-5.27
+BDC-cluster bootstrap (999 draws),0.185,0.072,0.573,-0.977,-5.27
+"wild cluster bootstrap by BDC, Webb weights (1,999 draws)",0.185,0.095,0.294,-0.977,-5.27
+"2026Q1-Q3 pooled, borrower-cluster bootstrap (1,000 draws)",0.164,0.071,0.313,-1.063,-6.481

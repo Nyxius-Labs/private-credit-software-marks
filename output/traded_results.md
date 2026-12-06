@@ -2,7 +2,7 @@
 
 ## Fund sample
 
-- Funds with at least one N-PORT-P at a calendar quarter end, 2025Q1-2026Q3: 14 of 41 downloaded (298 filings in all).
+- Funds with at least one N-PORT-P at a calendar quarter end, 2025Q1-2026Q3: 14 of 41 downloaded (299 filings in all).
 - Funds and loan holdings per calendar quarter end:
             funds  loan_rows  net_assets_bn
 rep_date                                   
@@ -13,7 +13,7 @@ rep_date
 2026-03-31     14       4129           14.2
 2026-06-30     14       4332           14.9
 2026-09-30     14       4400           15.6
-- Fund loan rows read: 85,885; USD principal rows at calendar quarter ends after filters: 24,446.
+- Fund loan rows read: 86,309; USD principal rows at calendar quarter ends after filters: 24,446.
 - Fair-value level of fund loan rows: level 2: 97.9%; level 3: 2.1%
 - Distinct fund borrowers (name key): 2,165.
 

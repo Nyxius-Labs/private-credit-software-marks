@@ -31,7 +31,10 @@ def put(k, v):
 res = (OUT / "results.md").read_text()
 
 # ---------------- coverage
-cov = pd.read_csv(OUT / "coverage.csv")
+EXT = {"HLEND", "OCIC", "ADS", "ASIF", "GCRED"}   # non-traded BDCs used only in the heterogeneity test
+covall = pd.read_csv(OUT / "coverage.csv")
+covall = covall[~covall.ticker.isin(EXT)]
+cov = covall[covall.period >= "2025-03-31"]
 put("nBDC", str(cov.ticker.nunique()))
 put("nBDCQ", str(len(cov)))
 put("nBDCQall", str(cov.ticker.nunique() * 7))
@@ -184,8 +187,95 @@ m = re.search(r"post-2026Q1 change within BDC: (-?[\d.]+) \(se ([\d.]+), BDC-clu
 put("qtyDid", f(100 * float(m.group(1)), 1, True)); put("qtyDidSe", num(100 * float(m.group(2)), 1))
 put("nQtyBDC", m.group(3)); put("nQty", m.group(4))
 k1l = (OUT / "spreads_k1.log").read_text()
-m = re.search(r"software pre gap ([-\d.]+) \(se ([\d.]+)\); n=25771", k1l)
+m = re.search(r"software pre gap ([-\d.]+) \(se ([\d.]+)\); n=\d+", k1l)
 put("spreadPreGap", f(float(m.group(1)), 1, True)); put("spreadPreGapSe", m.group(2))
+
+# ---------------- long panel (long_panel.py)
+put("longBDCQ", str(len(covall)))
+put("longRows", f"{int(covall.n_positions.sum()):,}".replace(",", "{,}"))
+fil = pd.read_csv(ROOT / "data/filings.csv")
+fil = fil[~fil.ticker.isin(EXT)]
+put("longFilings", str(len(fil))); put("longFilingsOk", str(int(fil.ok.sum())))
+lc = pd.read_csv(OUT / "long_coverage.csv", index_col=0)
+put("longBDCfirst", str(int(lc.bdcs.iloc[0]))); put("longBDCyrtwo", str(int(lc.loc["2023Q1", "bdcs"])))
+put("longFvFirst", num(lc.fv_bn.iloc[0], 0)); put("longFvLast", num(lc.fv_bn.iloc[-1], 0))
+nf = pd.read_csv(OUT / "nport_funds.csv")
+put("longFundFilings", str(len(nf)))
+ag = pd.read_csv(OUT / "long_aggregate.csv").set_index("window")
+put("aggFundPeak", num(ag.cum_fund_quoted.max())); put("aggUnqAtPeak", f(ag.cum_mark_unquoted.loc[ag.cum_fund_quoted.idxmax()]))
+put("aggPeakQ", ag.cum_fund_quoted.idxmax()[-6:])
+put("aggUnqEnd", f(ag.cum_mark_unquoted.iloc[-1])); put("aggFundEnd", f(ag.cum_fund_quoted.iloc[-1]))
+for w, k in [("2024Q4-2025Q1", "Tariff"), ("2025Q4-2026Q1", "Qone"), ("2023Q2-2023Q3", "Rally")]:
+    r = ag.loc[w]
+    put("agg" + k + "Fund", f(r.fund_quoted)); put("agg" + k + "MarkQ", f(r.mark_quoted)); put("agg" + k + "MarkU", f(r.mark_unquoted))
+lr = (OUT / "long_results.md").read_text()
+m = re.search(r"to 2022Q2 (-?[\d.]+); to 2022Q3 (-?[\d.]+)", lr)
+put("fundPreTagQtwo", num(-float(m.group(1)))); put("fundPreTagQthree", f(float(m.group(2))))
+mw = pd.read_csv(OUT / "long_marketwide.csv").set_index("sample")
+put("mwQuarters", str(int(mw.loc["all 16 quarters", "quarters"])))
+put("aggTariffFundAbs", num(-ag.loc["2024Q4-2025Q1", "fund_quoted"], 1)); put("aggQoneFundAbs", num(-ag.loc["2025Q4-2026Q1", "fund_quoted"], 1))
+for lab, k in [("all 16 quarters", "All"), ("without 2026Q1", "NoQone"), ("before 2026", "Pre")]:
+    r = mw.loc[lab]
+    put("mw" + k + "U", num(r.slope_unquoted)); put("mw" + k + "Q", num(r.slope_quoted)); put("mw" + k + "Ratio", num(r.ratio))
+    put("mw" + k + "Lo", f(r.ratio_lo)); put("mw" + k + "Hi", num(r.ratio_hi))
+    put("mw" + k + "TwoQ", num(r.ratio_two_q)); put("mw" + k + "TwoQLo", f(r.ratio_two_q_lo)); put("mw" + k + "TwoQHi", num(r.ratio_two_q_hi))
+    put("mw" + k + "ULag", num(r.unq_lag))
+inf = pd.read_csv(OUT / "long_inference.csv")
+for i, k in enumerate(["Bor", "Bdc", "Wild", "Pool"]):
+    put("inf" + k + "Lo", num(inf.lo.iloc[i])); put("inf" + k + "Hi", num(inf.hi.iloc[i]))
+put("poolRatio", num(inf.ratio.iloc[3])); put("poolU", num(-inf.b_unquoted.iloc[3])); put("poolQ", num(-inf.b_quoted.iloc[3]))
+rw = pd.read_csv(OUT / "long_reweighted.csv")
+for i, k in enumerate(["Rw", "Big", "Sp"]):
+    r = rw.iloc[i]
+    put(k.lower() + "Ratio", num(r.ratio)); put(k.lower() + "Lo", num(r.lo)); put(k.lower() + "Hi", num(r.hi))
+    put(k.lower() + "U", num(-r.b_unquoted)); put(k.lower() + "Q", num(-r.b_quoted)); put(k.lower() + "N", f"{int(r.n):,}".replace(",", "{,}"))
+bal = pd.read_csv(OUT / "long_balance.csv").set_index(["sector", "covariate"])
+put("balSpreadQ", num(bal.loc[("software", "spread_bp"), "quoted"], 0)); put("balSpreadU", num(bal.loc[("software", "spread_bp"), "unquoted"], 0))
+put("balHoldQ", num(bal.loc[("software", "n_holders"), "quoted"], 1)); put("balHoldU", num(bal.loc[("software", "n_holders"), "unquoted"], 1))
+put("balPikU", num(100 * bal.loc[("software", "pik0"), "unquoted"], 0)); put("balPikQ", num(100 * bal.loc[("software", "pik0"), "quoted"], 0))
+put("balParQ", num(np.exp(bal.loc[("software", "log_par"), "quoted"]) / 1e6, 0)); put("balParU", num(np.exp(bal.loc[("software", "log_par"), "unquoted"]) / 1e6, 0))
+ev = pd.read_csv(OUT / "long_event.csv")
+pre = ev[ev.p < "2025-12-31"]
+put("evNPre", str(len(pre))); put("evPreMaxU", num(pre.b_unquoted.abs().max())); put("evPreMaxQ", num(pre.b_quoted.abs().max()))
+put("evPreSigU", str(int(((pre.b_unquoted / pre.se_unquoted).abs() > 1.96).sum())))
+put("evPreSigQ", str(int(((pre.b_quoted / pre.se_quoted).abs() > 1.96).sum())))
+cwin = pd.read_csv(OUT / "long_windows.csv").set_index("window")
+for w, k in [("2026Q1-2026Q2", "Qtwo"), ("2026Q2-2026Q3", "Qthree")]:
+    put("winU" + k, f(cwin.loc[w, "b_unquoted"], 2, True)); put("winUSe" + k, num(cwin.loc[w, "se_unquoted"]))
+    put("winQ" + k, f(cwin.loc[w, "b_quoted"], 2, True)); put("winQSe" + k, num(cwin.loc[w, "se_quoted"]))
+pairs = pd.read_csv(OUT / "long_same_borrower_pairs.csv")
+m = re.search(r"another tranche: (\d+) pairs, (\d+) borrowers, of which software (\d+)", lr)
+put("sbPairs", m.group(1)); put("sbBorrows", m.group(2)); put("sbSwBorr", m.group(3))
+m = re.search(r"fund-priced tranche (-?[\d.]+), of the other tranches (-?[\d.]+) cents; difference (-?[\d.]+) \(SE ([\d.]+)\); ratio of sums (-?[\d.]+)", lr)
+put("sbFund", num(-float(m.group(1)))); put("sbOther", num(-float(m.group(2)))); put("sbDiff", f(float(m.group(3)), 2, True))
+put("sbDiffSe", m.group(4)); put("sbRatio", m.group(5).rstrip("."))
+put("sbSlope", num(np.polyfit(pairs.fund_tranche, pairs.other, 1)[0]))
+het = pd.read_csv(OUT / "long_heterogeneity.csv").set_index(["characteristic", "loans"])
+for c, k in [("non_traded", "Nt"), ("internal", "Int"), ("sw_share", "Sws"), ("leverage", "Lev"), ("non_traded, without ASIF", "NtNoAsif"),
+             ("non_traded, BCRED only", "NtBcred")]:
+    r = het.loc[(c, "unquoted")]
+    put("het" + k, f(r.b_interaction, 2, True)); put("het" + k + "Se", num(r.se_interaction))
+be = pd.read_csv(OUT / "long_bdc_effects.csv").set_index("ticker")
+put("asifEff", f(be.loc["ASIF", "b_sw_unquoted"], 2, True)); put("asifEffSe", num(be.loc["ASIF", "se"]))
+oc = pd.read_csv(OUT / "long_outcomes.csv").set_index(["q", "bin"])
+r5, r1, r0 = oc.loc[(0, "fell 5+ cents")], oc.loc[(0, "fell 1-5")], oc.loc[(0, "fell <1 or rose")]
+put("ocFiveN", str(int(r5.units))); put("ocFiveDeep", num(100 * r5.below80_q3, 0)); put("ocOneDeep", num(100 * r1.below80_q3, 0))
+put("ocZeroDeep", num(100 * r0.below80_q3, 0)); put("ocFiveExit", num(100 * r5.exit_by_q3, 0)); put("ocOneExit", num(100 * r1.exit_by_q3, 0))
+put("ocFiveRebound", f(r5.further_change_q1_q3, 1, True)); put("ocFivePik", num(100 * r5.pik_switch, 0)); put("ocOnePik", num(100 * r1.pik_switch, 0))
+ex = pd.read_csv(OUT / "long_exits.csv")
+e25 = ex[ex.software & ex.exit_quarter.isin(["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1"])]
+e26 = ex[ex.software & ex.exit_quarter.isin(["2026Q2", "2026Q3"])]
+put("exitParSwPre", num(100 * np.average(e25.share_last_mark_ge99, weights=e25.n), 0))
+put("exitParSwPost", num(100 * np.average(e26.share_last_mark_ge99, weights=e26.n), 0)); put("exitNSwPost", str(int(e26.n.sum())))
+n26 = ex[~ex.software & ex.exit_quarter.isin(["2026Q2", "2026Q3"])]
+put("exitParNonPost", num(100 * np.average(n26.share_last_mark_ge99, weights=n26.n), 0))
+ip = pd.read_csv(OUT / "long_passthrough.csv")
+ipq = ip[(ip["sample"] == "before 2026 (no AI shock)") & (ip.group == "quoted") & (ip.cluster == "bkey")].iloc[0]
+put("indPreQ", num(abs(ipq.b0)) if abs(ipq.b0) < 0.005 else f(ipq.b0, 2, True)); put("indPreQSe", num(ipq.se0))
+ipa = pd.read_csv(OUT / "long_passthrough_ratio.csv").set_index("sample")
+put("indAllRatio", num(ipa.loc["all quarters, all industries", "ratio_contemp"])); put("indAllLo", num(ipa.loc["all quarters, all industries", "lo_contemp"]))
+put("indAllHi", num(ipa.loc["all quarters, all industries", "hi_contemp"]))
+put("indCumRatio", num(ipa.loc["all quarters, all industries", "ratio_cum"]))
 
 # ---------------- write numbers.tex
 lines = ["% Auto-generated by code/export_numbers.py from output/. Do not edit by hand."]
@@ -309,4 +399,96 @@ rows = [f"{r.bkey.title()} & {int(r.n_bdc)} & {r.par_m:.0f} & {r.p_traded_s:.1f}
 table("tab_topsw", "Largest software borrowers with a fund price, 2025Q4 to 2026Q1", "tab:topsw", "lrrrrrr",
       "Borrower (name key) & BDCs & BDC par (\\$m) & Fund price & BDC mark & $\\Delta$ fund & $\\Delta$ BDC", rows,
       "Notes: Prices and marks at the end of 2025 and their changes to the end of March 2026, in cents per dollar of par. Borrowers are ordered by BDC par.")
+# ---------------- long-panel tables
+rows = []
+for w, r in ag.iterrows():
+    rows.append(f"{w.replace('-', '--')} & ${r.fund_quoted:+.2f}$ & ${r.mark_quoted:+.2f}$ & ${r.mark_unquoted:+.2f}$ & {int(r.n_quoted)} & {int(r.n_unquoted):,}".replace(",", "{,}"))
+rows.append("\\midrule")
+r = mw.loc["all 16 quarters"]
+rows.append(f"Slope on the fund price change & & {r.slope_quoted:.2f} & {r.slope_unquoted:.2f} & & ")
+rows.append(f"Unquoted / quoted slope [95\\% interval] & \\multicolumn{{3}}{{r}}{{{r.ratio:.2f} [{f(r.ratio_lo)}, {r.ratio_hi:.2f}]}} & & ")
+rows.append(f"Same, adding last quarter's fund change & \\multicolumn{{3}}{{r}}{{{r.ratio_two_q:.2f} [{f(r.ratio_two_q_lo)}, {r.ratio_two_q_hi:.2f}]}} & & ")
+table("tab_marketwide", "Market-wide moves: fund prices and BDC marks on non-software loans, 2022--2026", "tab:marketwide", "lrrrrr",
+      "Quarter & Fund price & \\multicolumn{2}{c}{BDC mark} & \\multicolumn{2}{c}{Units}\\\\\\cmidrule(lr){3-4}\\cmidrule(lr){5-6} & quoted loans & quoted & unquoted & quoted & unquoted", rows,
+      "Notes: First-lien loans to non-software borrowers held by the same BDC at both quarter ends. Fund price: par-weighted change in the bank-loan funds' price of the same loans "
+      "(same fund, same loan), for borrowers that have one at the start of the quarter (quoted). BDC mark: par-weighted change in the BDC's mark, cents per dollar of par. "
+      "Slopes: regression of the quarterly BDC mark change on the quarterly fund price change across the 16 quarters; the interval for the ratio comes from 2,000 draws of quarters with replacement. "
+      "The last row adds the previous quarter's fund price change and reports the ratio of the summed coefficients.")
+
+qd1 = qd.loc[("2026Q1 vs 2025Q4", "all")]
+rows = [f"Baseline, borrower-cluster bootstrap & ${-qd1.b_sw_unquoted:.2f}$ & ${-qd1.b_sw_quoted:.2f}$ & {inf.ratio.iloc[0]:.2f} & [{inf.lo.iloc[0]:.2f}, {inf.hi.iloc[0]:.2f}] & {int(qd1.n):,}".replace(",", "{,}"),
+        f"\\quad BDC-cluster bootstrap & & & & [{inf.lo.iloc[1]:.2f}, {inf.hi.iloc[1]:.2f}] & ",
+        f"\\quad Wild cluster bootstrap by BDC & & & & [{inf.lo.iloc[2]:.2f}, {inf.hi.iloc[2]:.2f}] & ",
+        f"2026Q1--Q3 pooled & ${-inf.b_unquoted.iloc[3]:.2f}$ & ${-inf.b_quoted.iloc[3]:.2f}$ & {inf.ratio.iloc[3]:.2f} & [{inf.lo.iloc[3]:.2f}, {inf.hi.iloc[3]:.2f}] & ",
+        "\\midrule"]
+for lab, k in [("Controls for the 2025Q4 mark", "with 2025Q4 mark bins"), ("Loans marked $\\geq 97$ at 2025Q4", "2025Q4 mark >= 97")]:
+    r = qd.loc[("2026Q1 vs 2025Q4", k)]
+    rows.append(f"{lab} & ${-r.b_sw_unquoted:.2f}$ & ${-r.b_sw_quoted:.2f}$ & {r.ratio_unquoted_to_quoted:.2f} & & {int(r.n):,}".replace(",", "{,}"))
+for i, lab in enumerate(["Unquoted loans reweighted to match quoted loans", "Unquoted: large loans held by 2+ BDCs", "Unquoted: spread at or below quoted 75th pct."]):
+    r = rw.iloc[i]
+    rows.append(f"{lab} & ${-r.b_unquoted:.2f}$ & ${-r.b_quoted:.2f}$ & {r.ratio:.2f} & [{r.lo:.2f}, {r.hi:.2f}] & {int(r.n):,}".replace(",", "{,}"))
+table("tab_ratio", "The software markdown on unquoted loans as a share of that on quoted loans, 2026Q1", "tab:ratio", "lrrrrr",
+      "Specification & Unquoted & Quoted & Ratio & 95\\% interval & Units", rows,
+      "Notes: Unquoted and Quoted: software minus non-software change in marks from 2025Q4 to 2026Q1 (cents per dollar of par, sign flipped so a markdown is positive) among loans without and with a "
+      "bank-loan fund price at 2025Q4, same BDC (BDC fixed effects). Ratio: unquoted over quoted. Intervals: percentile bootstrap, resampling borrowers (2,000 draws in row 1, 1,000 in row 4, 300 below), BDCs (999), "
+      "or residuals with Webb weights by BDC (1,999). Pooled: changes to 2026Q1, Q2 and Q3 stacked with BDC-by-quarter effects. "
+      "Reweighting: entropy-balancing weights make unquoted loans match quoted loans, separately for software and non-software, on log par, spread, starting mark (and its square), "
+      "PIK, quarters held and number of BDC holders; weights are re-estimated in each bootstrap draw.")
+
+rows = []
+nm = {"log_par": "Par held by the BDC (\\$m)", "spread_bp": "Spread (bp)", "mark_0": "Mark at 2025Q4 (cents)", "pik0": "Pays PIK (\\%)",
+      "age_q": "Quarters held (from 2022Q3)", "n_holders": "BDCs holding the borrower"}
+for c in ["log_par", "spread_bp", "mark_0", "pik0", "age_q", "n_holders"]:
+    vals = []
+    for sec in ["software", "non_software"]:
+        r = bal.loc[(sec, c)]
+        tr = (lambda v: np.exp(v) / 1e6) if c == "log_par" else ((lambda v: 100 * v) if c == "pik0" else (lambda v: v))
+        vals += [tr(r.quoted), tr(r.unquoted), tr(r.unquoted_reweighted)]
+    rows.append(nm[c] + " & " + " & ".join(f"{v:.1f}" for v in vals))
+table("tab_balance", "Quoted and unquoted loans before and after reweighting (2025Q4)", "tab:balance", "lrrrrrr",
+      " & \\multicolumn{3}{c}{Software} & \\multicolumn{3}{c}{Not software}\\\\\\cmidrule(lr){2-4}\\cmidrule(lr){5-7} & Quoted & Unquoted & Reweighted & Quoted & Unquoted & Reweighted", rows,
+      "Notes: Means over BDC--borrower first-lien units held at 2025Q4 and 2026Q1. Par is the geometric mean. Reweighted: unquoted loans with entropy-balancing weights (Table~\\ref{tab:ratio}).")
+
+rows = []
+labs = {"non_traded": "Non-traded BDC (6 BDCs)", "non_traded, without ASIF": "\\quad without ASIF", "non_traded, BCRED only": "\\quad BCRED only (main sample)",
+        "internal": "Internally managed (3 BDCs)", "sw_share": "Software share of book (1 s.d.)", "leverage": "Liabilities / net assets (1 s.d.)"}
+for c in ["non_traded", "non_traded, without ASIF", "non_traded, BCRED only", "internal", "sw_share", "leverage"]:
+    r = het.loc[(c, "unquoted")]
+    rq = het.loc[(c, "quoted")] if (c, "quoted") in het.index else None
+    qtxt = cse(rq.b_interaction, rq.se_interaction) if rq is not None else " & "
+    rows.append(f"{labs[c]} & {cse(r.b_sw, r.se_sw)} & {cse(r.b_interaction, r.se_interaction)} & {qtxt} & {int(r.n):,}".replace(",", "{,}"))
+table("tab_het", "Which BDCs moved unquoted software marks less", "tab:het", "lrrrrrrr",
+      "BDC characteristic & \\multicolumn{2}{c}{Software} & \\multicolumn{2}{c}{Software $\\times$ char.} & \\multicolumn{2}{c}{Quoted: sw. $\\times$ char.} & Units", rows,
+      "Notes: Change in marks from 2025Q4 to 2026Q1 on unquoted first-lien loans, regressed on a software dummy and software times the BDC characteristic, with BDC fixed effects; "
+      "standard errors clustered by borrower. A positive interaction means a smaller software markdown. The non-traded rows add five non-traded BDCs (HLEND, OCIC, ADS, ASIF, GCRED) to the 27; "
+      "continuous characteristics are standardized across the 27 BDCs. The quoted column runs the same regression on quoted loans (blank where too few quoted software loans).")
+
+rows = []
+for (q, b_), r in oc.iterrows():
+    rows.append(f"{'Quoted' if q else 'Unquoted'}, {b_} & {int(r.units)} & {100 * r.exit_by_q3:.0f} & {100 * r.pik_switch:.0f} & {100 * r.below80_q3:.0f} & ${r.further_change_q1_q3:+.1f}$")
+table("tab_outcomes", "What followed a 2026Q1 markdown, software loans", "tab:outcomes", "lrrrrr",
+      "Change 2025Q4 to 2026Q1 & Units & Left book by Q3 (\\%) & Turned PIK (\\%) & Mark $<80$ at Q3 (\\%) & Change Q1 to Q3", rows,
+      "Notes: BDC--borrower first-lien software units held at 2025Q4 and 2026Q1. Left book: the BDC no longer holds the borrower's first-lien loan at 2026Q3. "
+      "Turned PIK: no PIK rate tagged at 2025Q4, one tagged at 2026Q2 or Q3. Change Q1 to Q3: mean change in mark for units still held, cents.")
+
+rows = []
+for q, r in lc.iterrows():
+    rows.append(f"{q} & {int(r.bdcs)} & {int(r.positions):,} & {r.fv_bn:.0f} & {int(r.fl_units):,} & {int(r.fund_funds)} & {int(r.fund_borrowers):,}".replace(",", "{,}"))
+table("tab_coverage", "The long panel by quarter", "tab:coverage", "lrrrrrr",
+      "Quarter & BDCs & Positions & Fair value (\\$bn) & First-lien units & Funds & Fund borrowers", rows,
+      "Notes: BDCs with an inline-XBRL schedule of investments for the quarter (large BDCs from 2022Q3, smaller ones from 2023Q1). "
+      "Funds: calendar-quarter bank-loan funds with an N-PORT report at the quarter end; fund borrowers: distinct borrower name keys in their loan holdings.")
+
+rows = []
+slab = {"all quarters, all industries": "All quarters", "before 2026 (no AI shock)": "Before 2026",
+        "non-software industries, all quarters": "Non-software, all quarters", "non-software, before 2026": "Non-software, before 2026"}
+for sm in slab:
+    for g in ["quoted", "unquoted"]:
+        r = ip[(ip["sample"] == sm) & (ip.group == g) & (ip.cluster == "bkey")].iloc[0]
+        rows.append(f"{slab[sm]}, {g} & " + " & ".join(f"{r[f'b{l}']:.2f} ({r[f'se{l}']:.2f})" for l in range(4)) + f" & {r.cum3:.2f} ({r.cumse3:.2f}) & {int(r.n):,}".replace(",", "{,}"))
+table("tab_industry", "Marks on industry moves in quoted loan prices, with lags", "tab:industry", "lrrrrrr",
+      "Sample & Same qtr & $-1$ & $-2$ & $-3$ & Sum & Unit-qtrs", rows,
+      "Notes: Quarterly change in a BDC--borrower first-lien mark regressed on the mean fund price change of quoted BDC borrowers in its industry (12 groups) in the same and the three previous quarters, "
+      "with BDC $\\times$ quarter fixed effects; for quoted loans the index leaves out the borrower itself. Standard errors clustered by borrower. Industry cells need at least five quoted borrowers.")
+
 print(f"wrote {len(M)} macros to paper/numbers.tex and", sorted(p.name for p in PAP.glob("tab_*.tex")))

@@ -180,3 +180,33 @@ fig.savefig(FIG / "fig5_quoted_vs_unquoted.png")
 plt.close(fig)
 
 print("wrote", *sorted(x.name for x in FIG.glob("*.png")))
+
+# 6. New headline (1200 x 675): market-wide moves, 2022-2026, quoted fund prices vs BDC marks (non-software)
+ag = pd.read_csv(OUT / "long_aggregate.csv")
+mw = pd.read_csv(OUT / "long_marketwide.csv").set_index("sample").loc["all 16 quarters"]
+lab = ["2022Q3"] + [w[-6:] for w in ag.window]
+fund = [0.0] + list(ag.cum_fund_quoted)
+mq = [0.0] + list(ag.cum_mark_quoted)
+mu = [0.0] + list(ag.cum_mark_unquoted)
+print(f"[fig6] cumulative fund {fund[-1]:+.2f}, quoted marks {mq[-1]:+.2f}, unquoted marks {mu[-1]:+.2f}; "
+      f"slopes quoted {mw.slope_quoted:.2f}, unquoted {mw.slope_unquoted:.2f}")
+fig, ax = plt.subplots(figsize=(8, 4.5), dpi=150)
+x = range(len(lab))
+ax.axhline(0, color=GRAY, lw=1)
+ax.plot(x, mq, color=GRAY, lw=1.6, ls="--", zorder=2)
+ax.plot(x, fund, color=INK, lw=2.0, marker="o", ms=5, mec="white", mew=1.2, zorder=3)
+ax.plot(x, mu, color=ACCENT, lw=2.6, marker="o", ms=6, mec="white", mew=1.2, zorder=4)
+i_pk = fund.index(max(fund))
+ax.text(i_pk, max(fund) + 0.35, "Loan market (fund prices)", ha="center", fontsize=12, color=INK, fontweight="bold")
+ax.text(len(lab) - 1.2, mu[-1] - 0.55, "BDC marks, loans\nwith no market price", ha="right", va="top", fontsize=12, color=ACCENT, fontweight="bold")
+ax.text(i_pk + 3.5, 3.4, "- - BDC marks, quoted loans", ha="left", va="bottom", fontsize=10.5, color=INK2)
+ax.set_xticks(list(x)[::2]); ax.set_xticklabels([s.replace("20", "'", 1).replace("Q", " Q") for s in lab][::2], fontsize=10.5)
+ax.set_ylim(-3.6, 4.6); ax.set_xlim(-0.4, len(lab) - 0.6)
+ax.set_ylabel("cumulative change, ¢ per $ of par")
+frame(fig, "Private loan marks barely follow the market",
+      f"Slope of BDC marks on fund prices: {mw.slope_quoted:.2f} with a price, {mw.slope_unquoted:.2f} without",
+      "27 BDCs, non-software first-lien loans. Source: SEC XBRL schedules, Form N-PORT.",
+      top=0.78, bottom=0.12, tsize=19)
+fig.subplots_adjust(left=0.11)
+fig.savefig(FIG / "fig0_headline_marks_without_prices.png", dpi=150)
+plt.close(fig)
