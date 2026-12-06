@@ -3,6 +3,8 @@ Run: python3 fetch_nav.py   (writes data/raw/nav/<TICKER>.json and data/nav.csv)
 """
 import csv, json, pathlib, time, urllib.request
 import pandas as pd
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def _sec_user_agent():
     """SEC asks for a User-Agent with a contact. Read it from ~/.config/sec/ua (first line); never printed."""
@@ -15,7 +17,7 @@ def _sec_user_agent():
 
 
 UA = {"User-Agent": _sec_user_agent()}
-PERIODS = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+from fetch_sec import PERIODS  # noqa: E402
 
 
 def main():

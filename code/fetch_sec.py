@@ -1,4 +1,4 @@
-"""Download XBRL instance documents (10-Q / 10-K) for listed BDCs, 2025Q1-2026Q3, from SEC EDGAR.
+"""Download XBRL instance documents (10-Q / 10-K) for listed BDCs, 2022Q3-2026Q3, from SEC EDGAR.
 
 Run from the repo root: python3 code/fetch_sec.py
 Writes data/raw/submissions/<CIK>.json, data/raw/xbrl/<TICKER>_<period>.xml.gz, data/raw/htm/<TICKER>_<period>.htm.gz, data/filings.csv.
@@ -25,7 +25,13 @@ UA = {"User-Agent": _sec_user_agent(), "Accept-Encoding": "gzip"}
 BDCS = ["ARCC", "OBDC", "FSK", "BXSL", "GBDC", "PSEC", "MAIN", "HTGC", "OCSL", "TSLX", "GSBD", "MFIC", "NMFC",
         "CGBD", "TCPC", "MSDL", "OTF", "BBDC", "SLRC", "CSWC", "KBDC", "PFLT", "FDUS", "CCAP", "BCSF", "NCDL"]
 EXTRA = {"BCRED": 1803498}
-PERIODS = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+# Five more non-traded BDCs (shares sold and repurchased at NAV), used only in the listed-vs-non-traded comparison
+# (long_panel.py, section 7), 2025Q1-2026Q3. They are not part of the main 27-BDC sample.
+NON_TRADED_EXTRA = {"HLEND": 1838126, "OCIC": 1812554, "ADS": 1837532, "ASIF": 1918712, "GCRED": 1930087}
+# Schedules of investments carry inline-XBRL position tags from 2022Q3 (the 2020 closed-end fund offering reform
+# required BDC financial statements in inline XBRL from August 2022); earlier 10-Qs have no XBRL instance.
+PERIODS = [f"{y}-{md}" for y in range(2022, 2027) for md in ("03-31", "06-30", "09-30", "12-31")
+           if "2022-09-30" <= f"{y}-{md}" <= "2026-09-30"]
 _last = [0.0]
 
 
@@ -54,6 +60,7 @@ def main():
     tick = {v["ticker"]: v["cik_str"] for v in json.load(open(RAW / "company_tickers.json")).values()}
     ciks = {t: tick[t] for t in BDCS}
     ciks.update(EXTRA)
+    ciks.update(NON_TRADED_EXTRA)
     rows = []
     for t, cik in ciks.items():
         sp = RAW / "submissions" / f"{cik}.json"
@@ -61,9 +68,10 @@ def main():
             sp.write_bytes(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
         r = json.load(open(sp))["filings"]["recent"]
         seen = set()
+        pers = [p for p in PERIODS if p >= "2025-03-31"] if t in NON_TRADED_EXTRA else PERIODS
         for i in range(len(r["form"])):
             per = r["reportDate"][i]
-            if r["form"][i] not in ("10-Q", "10-K") or per not in PERIODS or per in seen:
+            if r["form"][i] not in ("10-Q", "10-K") or per not in pers or per in seen:
                 continue  # 'recent' is newest first, so amendments filed later are skipped (10-Q/A has a different form)
             seen.add(per)
             acc = r["accessionNumber"][i].replace("-", "")
@@ -83,7 +91,7 @@ def main():
                     print(t, per, len(b))
             rows.append(dict(ticker=t, cik=cik, period=per, form=r["form"][i], filed=r["filingDate"][i],
                              accession=r["accessionNumber"][i], primary_doc=doc, instance=inst, ok=out.exists()))
-        for per in PERIODS:
+        for per in pers:
             if per not in seen:
                 rows.append(dict(ticker=t, cik=cik, period=per, form="", filed="", accession="", primary_doc="", instance="", ok=False))
     with open(ROOT / "data/filings.csv", "w", newline="") as f:

@@ -12,7 +12,7 @@ mostly a dealer quote (fair-value level 2).
 SEC asks for a User-Agent with a contact: read from the first line of ~/.config/sec/ua, never printed.
 Rate: <= 4 requests per second. Everything is cached; rerunning only fetches what is missing.
 """
-import gzip, json, pathlib, re, sys, time, urllib.request
+import gzip, json, os, pathlib, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 import pandas as pd
 
@@ -36,7 +36,7 @@ OPEN_END = ["SRLN", "BKLN", "FTSL", "FLBL", "SEIX", "PFRL", "FLRT",             
             "FFRHX", "EIBLX", "EIFHX", "EIFAX", "LFRIX", "PRFRX", "HFLIX", "NFRIX", "FDAAX", "FRFZX",
             "AFRYX", "CSHIX", "PLFRX", "SAMBX", "JPHSX", "CFRZX", "GSFRX", "MXFIX", "RSFLX", "TFLIX"]
 CLOSED_END = ["EFR", "EFT", "EVF", "VVR", "BGT", "BGX", "BSL", "BGB", "FRA", "JFR", "ARDC", "PHD", "JQC", "XFLT"]
-START, END = "2025-02-01", "2026-12-31"   # filing dates; covers report dates 2024-12 to 2026-10
+START, END = "2022-02-01", "2026-12-31"   # filing dates; covers report dates 2021-12 to 2026-10
 _last = [0.0]
 OFFLINE = "--offline" in sys.argv
 
@@ -44,7 +44,7 @@ OFFLINE = "--offline" in sys.argv
 def get(url):
     if OFFLINE:
         return None
-    wait = 0.25 - (time.time() - _last[0])
+    wait = float(os.environ.get("SEC_WAIT", "0.25")) - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
     for k in range(4):
