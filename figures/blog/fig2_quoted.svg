@@ -44,8 +44,8 @@
 <circle cx="620.0" cy="230.9" r="3" fill="#ffffff"/>
 <line x1="70" x2="94" y1="16" y2="16" stroke="#ffffff" stroke-width="2"/>
 <text x="100" y="20" font-size="13" fill="#ffffff">Software, quoted</text>
-<line x1="227.6" x2="251.6" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
-<text x="257.6" y="20" font-size="13" fill="#ffffff">Software, unquoted</text>
-<line x1="398.4" x2="422.4" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
-<text x="428.4" y="20" font-size="13" fill="#ffffff">Other, quoted</text>
+<line x1="240.0" x2="264.0" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
+<text x="270.0" y="20" font-size="13" fill="#ffffff">Software, unquoted</text>
+<line x1="424.0" x2="448.0" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
+<text x="454.0" y="20" font-size="13" fill="#ffffff">Other, quoted</text>
 </svg>

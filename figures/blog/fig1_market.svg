@@ -53,8 +53,8 @@
 <circle cx="620.0" cy="266.8" r="3" fill="#8c8c8c"/>
 <line x1="70" x2="94" y1="16" y2="16" stroke="#ffffff" stroke-width="2"/>
 <text x="100" y="20" font-size="13" fill="#ffffff">Loan prices</text>
-<line x1="194.6" x2="218.6" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
-<text x="224.6" y="20" font-size="13" fill="#ffffff">BDC marks, no price</text>
-<line x1="372.0" x2="396.0" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
-<text x="402.0" y="20" font-size="13" fill="#ffffff">BDC marks, priced</text>
+<line x1="205.0" x2="229.0" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
+<text x="235.0" y="20" font-size="13" fill="#ffffff">BDC marks, no price</text>
+<line x1="396.0" x2="420.0" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
+<text x="426.0" y="20" font-size="13" fill="#ffffff">BDC marks, priced</text>
 </svg>

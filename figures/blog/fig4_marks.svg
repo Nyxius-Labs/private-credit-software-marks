@@ -34,6 +34,6 @@
 <circle cx="620.0" cy="178.9" r="3" fill="#ffffff"/>
 <line x1="70" x2="94" y1="16" y2="16" stroke="#ffffff" stroke-width="2"/>
 <text x="100" y="20" font-size="13" fill="#ffffff">Software loans</text>
-<line x1="214.39999999999998" x2="238.39999999999998" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
-<text x="244.39999999999998" y="20" font-size="13" fill="#ffffff">Other loans</text>
+<line x1="226.0" x2="250.0" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
+<text x="256.0" y="20" font-size="13" fill="#ffffff">Other loans</text>
 </svg>

@@ -61,7 +61,7 @@ def chart(series, xlabels, y0, y1, yticks, label, legend, shade=None, shade_text
     for txt, stroke in legend:
         out.append(f'<line x1="{lx}" x2="{lx + 24}" y1="16" y2="16" stroke="{stroke}" stroke-width="2"/>')
         out.append(f'<text x="{lx + 30}" y="20" font-size="13" fill="{INK}">{txt}</text>')
-        lx += 52 + 6.6 * len(txt)
+        lx += 58 + 7.0 * len(txt)
     for txt, v, stroke in ends or []:
         out.append(f'<text x="{R}" y="{Y(v):.1f}" font-size="12" fill="{stroke}" text-anchor="end">{txt}</text>')
     out.append("</svg>")
