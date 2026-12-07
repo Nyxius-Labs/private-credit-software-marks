@@ -1,0 +1,56 @@
+BDCs with industry headers every quarter: ['ARCC', 'BCRED', 'BXSL', 'GBDC', 'HTGC', 'MSDL', 'OBDC', 'OTF', 'TCPC']
+
+New borrowers at a BDC (first-lien), software by own-filing header:
+           n      par_bn        share_n share_par
+sw     False True  False   True      sw        sw
+q                                                
+2025Q2   142   26  4.878  1.692   0.155     0.258
+2025Q3   151   31  5.797  0.907   0.170     0.135
+2025Q4   152   43  5.608  1.786   0.221     0.242
+2026Q1    89   33  3.068  1.035   0.270     0.252
+2026Q2    76   21  2.535  0.585   0.216     0.188
+2026Q3   110    5  2.157  0.123   0.043     0.054
+
+By BDC:
+        sw_share_pre  sw_share_post  n_pre  n_post
+ticker                                            
+ARCC           0.253          0.162     99      68
+BCRED          0.150          0.091    187      88
+BXSL           0.138          0.167     65      24
+GBDC           0.105          0.289     57      38
+HTGC           0.387          0.219     31      32
+MSDL           0.100          0.065     30      31
+OBDC           0.259          0.261     27      23
+OTF            0.259          0.417     27      24
+TCPC           0.136          0.000     22       6
+
+LPM: software share of new borrowers, post-2026Q1 change within BDC: -0.021 (se 0.036, BDC-clustered, 9 BDCs), n=879
+
+Software share of first-lien par (stock):
+q
+2025Q1    0.248
+2025Q2    0.255
+2025Q3    0.241
+2025Q4    0.257
+2026Q1    0.261
+2026Q2    0.259
+2026Q3    0.249
+Freq: Q-DEC
+
+Exit rates of BDC-borrower pairs:
+        q  exit_rate_sw  exit_rate_non
+0  2025Q2         0.030          0.055
+1  2025Q3         0.044          0.061
+2  2025Q4         0.041          0.070
+3  2026Q1         0.053          0.059
+4  2026Q2         0.036          0.057
+5  2026Q3         0.048          0.073
+
+Software share of new borrowers, each 2026 quarter vs 2025Q2-Q4, within BDC (BDC-clustered; few clusters):
+weights quarter      b    se   n  bdcs
+  count  2026Q1  0.072 0.063 879     9
+  count  2026Q2  0.018 0.058 879     9
+  count  2026Q3 -0.155 0.025 879     9
+    par  2026Q1  0.028 0.058 879     9
+    par  2026Q2 -0.035 0.085 879     9
+    par  2026Q3 -0.162 0.026 879     9

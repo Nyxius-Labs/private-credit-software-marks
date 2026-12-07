@@ -1,0 +1,52 @@
+borrowers 8200; software 985; targeted 162; broad_saas 2; hit_2026q1 86; placebo_sector 2297
+hand-list keys not found in panel: []
+Q1-2026 categories: ['devtools', 'findata', 'games', 'legal', 'lifesci', 'security']
+
+cost at 2025-12-31 ($bn) by category and source:
+                       n  cost_bn
+category    source               
+accounting  hand       4     1.70
+            keyword    6     0.18
+analytics   hand       5     3.18
+            keyword   11     0.20
+broad_saas  hand       2     1.10
+crm_support hand       4     3.54
+            keyword    3     0.17
+design      hand       8     2.26
+            keyword    3     0.03
+devtools    hand       6     1.57
+            keyword    8     0.38
+education   hand       4     1.84
+            keyword    7     0.08
+findata     hand       1     0.62
+            keyword    3     0.03
+hr          hand       4     1.02
+            keyword    6     0.26
+legal       hand       8     2.38
+            keyword    5     0.12
+lifesci     hand       5     2.68
+            keyword   15     0.20
+none        hand      42    12.43
+            keyword  779    18.28
+rpa         hand       4     2.16
+            keyword    7     0.28
+security    hand      12     3.18
+            keyword   23     0.60
+
+industry buckets (all borrowers; cost at 2025-12-31, $bn):
+                         n  cost_bn
+industry                           
+business_services     1104     30.2
+consumer              1067     20.2
+finance_insurance      993     22.6
+health                1157     35.2
+industrials            799     19.2
+it_hardware_services   346      8.5
+materials_energy       452      8.2
+media_telecom          416      6.6
+other                  545      4.5
+real_estate             43      2.4
+software               985     60.4
+transport              293      8.6
+
+all borrowers cost_bn 226.7; software 60.4; targeted 28.6

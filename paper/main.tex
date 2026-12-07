@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,setspace,natbib,xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\onehalfspacing
+\input{numbers.tex}
+
+\title{Private Credit Marks Without Market Prices}
+\author{Brandon Yee \\ Nyx(ius) Labs}
+\date{Draft, December 2026. Preliminary; do not cite.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Business development companies (BDCs) value most of their loans themselves. We build a loan-level panel of \nBDC{} BDCs from their SEC filings, 2022 to 2026, and match it to the prices that bank-loan mutual funds and ETFs report for the same borrowers. Where a BDC loan has a market price, its mark follows that price almost one for one. Where it has none in our fund data, which is more than nine in ten dollars of lending, marks move little with the loan market: over \mwQuarters{} quarters the par-weighted slope of unquoted marks on quoted loan prices is \mwAllU{}, against \mwAllQ{} for quoted marks (ratio \mwAllRatio{}, 95\% interval \mwAllLo{} to \mwAllHi{}); it is \mwEqU{} when unquoted loans are weighted equally, and \mwLagSumU{} once two lagged quarters are added. The early-2026 selloff in software, set off by AI product launches, gives a sector test. Unquoted software loans were marked down about a fifth as much as quoted software loans held by the same lenders (ratio \qRatioQone{}; 95\% interval \infBorLo{} to \infBorHi{}). The ratio is \rbParRatio{} with par weights and \rbHiRatio{} for loans marked near par; it is imprecise for loans already marked below 97 cents. The unquoted marks had not caught up by September 2026.
+\end{abstract}
+
+\section{Introduction}
+
+Private credit funds value most of their loans themselves. A loan to a mid-sized company arranged by one or a few lenders and held to maturity has no market price, so each quarter the fund's adviser estimates what it is worth, the board approves the estimate, and it becomes part of the fund's net asset value (NAV). Investors buy into and redeem from non-traded funds at that NAV, lenders to the funds use it to set borrowing limits, and listed funds report it next to a share price set by the market. How closely these estimates follow the market matters for all of them.
+
+This paper measures it directly. Business development companies (BDCs), the listed and non-traded funds that make most US direct loans, file a schedule of every loan they hold with each 10-Q and 10-K. Since late 2022 these schedules are tagged in inline XBRL. We parse the schedules of the \nBDC{} largest BDCs from 2022Q3 to 2026Q3, \longRows{} position rows in all, and follow each lender's loan to each borrower from quarter to quarter. For a market benchmark we use the bank-loan mutual funds, ETFs and closed-end funds that report every loan they hold, with its principal and its value, on Form N-PORT. Their values are mostly dealer quotes (\fundLevelTwo{} percent are classified Level~2). Matching borrowers by name, about one BDC borrower in nine (\matchAllFvShare{} percent of first-lien fair value) has a loan that the funds price; we call these loans \emph{quoted} and the rest \emph{unquoted}. Unquoted here means no price among the funds we track, not that no dealer ever quotes the loan. The split is close in spirit to the Level~2 / Level~3 split of the fair value hierarchy, which BDCs report only in totals, not loan by loan.
+
+The paper makes three points.
+
+\emph{First, where a price exists, BDCs mark close to it.} For borrowers that the funds also hold, the BDC mark and the fund price are within a cent of each other for \withinOneSw{} percent of software loans, and a regression of the BDC's quarterly mark change on the fund's price change gives a slope of \PtSwQone{} in the 2026 shock quarter (\PtPre{} pooled over the 2025 quarters). Over \mwQuarters{} quarters from 2022 to 2026, the average quarterly change in quoted BDC marks on non-software loans has a slope of \mwAllQ{} on the funds' price change.
+
+\emph{Second, where no price exists, marks follow the loan market only weakly.} Loan prices rose by \aggFundPeak{} cents per dollar of par between late 2022 and early 2024 as the market recovered from the 2022 rate shock, fell by \aggTariffFundAbs{} cents in the first quarter of 2025, and fell by \aggQoneFundAbs{} cents in the first quarter of 2026. Unquoted marks on non-software loans held by the same BDCs moved \aggUnqAtPeak{}, \aggTariffMarkU{} and \aggQoneMarkU{} cents in those three episodes. Across all \mwQuarters{} quarters the par-weighted slope of unquoted marks on fund prices is \mwAllU{}, a ratio to the quoted slope of \mwAllRatio{} (95 percent interval \mwAllLo{} to \mwAllHi{}); with equal weights it is \mwEqU{}, and the summed slopes on the current and two previous quarters' price changes are \mwLagSumU{} (against \mwLagSumQ{} for quoted marks). Unquoted marks catch up only a little.
+
+\emph{Third, a large sector shock moves unquoted marks, but by about a fifth of the market.} Between January and March 2026 AI developers released agents and products aimed at tasks that software firms sell, and listed software stocks fell by about a quarter. Software was \swShare{} percent of the BDCs' first-lien loans. Quoted software loans fell \qQQone{} cents more than quoted non-software loans in the same BDCs, and unquoted software loans fell \qUQone{} cents more than unquoted non-software loans: a ratio of \qRatioQone{} (95 percent interval \infBorLo{} to \infBorHi{} from a borrower bootstrap, \fiBdcLo{} to \fiBdcHi{} from a Fieller interval with BDC clusters). The ratio was \qRatioQtwo{} in June and \qRatioQthree{} in September. None of the \evNPre{} pre-shock quarters shows a significant difference between software and other loans, though the quoted estimates are noisy. Two choices matter. Weighting loans by par gives \rbParRatio{} (\rbParLo{} to \rbParHi{}). And the fifth describes loans marked near par: for loans marked at 98 or more at the end of 2025 the ratio is \rbHiRatio{} (\rbHiLo{} to \rbHiHi{}), while for the few quoted loans already below 97 it is \rbLoRatio{} with an interval too wide to use. Reweighting unquoted loans to look like quoted ones gives between \ebCapFiveRatio{} and \rwRatio{} depending on how extreme weights are treated.
+
+We find no BDC characteristic that explains which lenders moved less, although the tests have little power. Non-traded and listed BDCs, internally and externally managed ones, and more and less levered ones marked their unquoted software loans down by amounts we cannot tell apart once one non-traded fund is set aside. The loans that were marked down most did go on to do badly: \ocFiveDeep{} percent of the unquoted software loans marked down by five cents or more in the first quarter were below 80 cents by September. Lenders did change how much they lent: in the nine BDCs we can follow, software's share of borrowers new to a BDC changed by \qtyQthree{} percentage points in the third quarter of 2026 (standard error \qtyQthreeSe{}), after no clear change in the first two quarters. Spreads on the new software loans that were still made did not rise relative to other new loans, and listed BDC shares fell \bdcPriceQone{} percent in the first quarter while their NAVs were flat.
+
+\paragraph{Related work.} Several 2026 papers use the BDC schedules or N-PORT to study private credit valuations, and two are close to ours. \citet{daniel2026} compare the prices that closed-end BDCs, semi-liquid BDCs and open-end funds report for the same loan and find that less liquid vehicles report higher prices on distressed loans, especially in stress episodes, which they read as valuation discretion disciplined by redemption rights. \citet{maehlmann2026b} builds a direct-lending return index from interval funds' N-PORT holdings and finds that their valuations move with traded loans but with less than half of their amplitude. \citet{daniel2026} also use mutual fund and ETF prices from N-PORT as a benchmark for BDC loans. We differ in where the comparison is made. Both papers compare holders or indexes; we split each BDC's book by whether the borrower has a market price and compare the two parts within the same lender and quarter. This separates marking to a quote, which is close to one for one, from estimating values without a quote, which responds little to the market. The split suggests that the damping in indexes built from fund holdings may come mostly from the unquoted part of the book, but we do not test this on their samples. \citet{maehlmann2026} builds a loan-level BDC panel from the same XBRL filings, releases the code and studies how managers differ on troubled loans; the same author posts an aggregate BDC direct-lending index \citep{maehlmann2026data}. \citet{maehlmann2026c} shows that N-PORT loan prices track the leveraged-loan index, which supports using them as our price source.
+
+Other work compares marks on the same loan across BDCs and relates the differences to peer signals, funding costs, sponsor listing, income recognition, lender role and leverage \citep{olsen2026,nie2026,andrade2026,dogaru2026,jang2026,anadu2026}. \citet{andrade2026} find that the gap between holders is smaller for quoted loans, a cross-sectional counterpart of our dynamic result. At the fund and index level, \citet{askhat2026} finds that BDC NAVs react several times less than BDC share prices and with a lag, and \citet{kang2026} finds that a direct-lending index lags CLO spreads by a quarter. For the 2026 shock, \citet{doerr2026}, \citet{avalos2026} and \citet{msci2026} measure BDC software exposure and equity-market reactions; \citet{avalos2026} find that neither BDCs nor their equity investors had priced software exposure differently, while at the loan level we find a modest software markdown in 2026Q1. Practitioner notes compare BDC marks with syndicated loan prices across the market \citep{karoui2026} and by software vertical \citep{soricillo2026}. To our knowledge none of these papers measures, for the same lenders, how marks move with and without a market price, or tests a sector shock against that benchmark. The older literature on appraisal smoothing \citep{geltner1991,getmansky2004} and on fair-value discretion \citep{brown2019,cantrell2014} motivates the question.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{BDCs and their marks.} A business development company is a closed-end fund regulated under the Investment Company Act that invests mainly in loans to private US companies. Some list their shares on an exchange; others, such as Blackstone Private Credit Fund (BCRED), sell shares continuously at NAV and offer limited quarterly repurchases. Every quarter a BDC files a schedule of investments with each position's borrower, instrument, principal, amortized cost and fair value. Fair value follows the accounting standard for fair value measurement (ASC 820). A loan with observable, actionable dealer quotes is usually a Level 2 asset valued at those quotes; loans priced from a single indicative broker quote are sometimes classed as Level 3. A loan without quotes is a Level 3 asset, valued with a model, typically a discounted cash flow at a yield that the adviser judges a market participant would require, often with help from a third-party valuation firm. In principle that yield moves with market yields on comparable loans. The borrowers are mostly middle-market firms of the kind \citet{chernenko2022} describe. We call fair value divided by principal the \emph{mark}, in cents per dollar of par.
+
+\paragraph{The 2026 software shock.} Software stocks fell through the first quarter of 2026 as AI developers released agents aimed at legal work, customer service, accounting, software development and other tasks that software firms sell. The IGV software ETF lost \igvQone{} percent in the quarter while the S\&P 500 fell \spyQone{} percent; our listed peer baskets for the product categories named by the launches fell between \peerLo{} and \peerHi{} percent. Listed BDC shares fell as well, by \bizdQone{} percent for the BIZD BDC ETF, and from late 2025 several non-traded BDCs faced redemption requests above their quarterly limits \citep{msci2026,fang2026}. The shock hit one sector, which lets us compare software loans with other loans held by the same lender in the same quarter.
+
+\section{Data}\label{sec:data}
+
+\subsection{BDC loans}
+
+We take the 26 largest listed BDCs and BCRED, the largest non-traded one, and download every 10-Q and 10-K with a period end from September 2022 to September 2026 from EDGAR: \longFilings{} filings, of which \longFilingsOk{} have an XBRL instance with tagged positions. The 2020 offering reform for closed-end funds required BDCs to tag their financial statements in inline XBRL from August 2022 for those eligible for short-form registration and from February 2023 for the rest, so \longBDCfirst{} BDCs are tagged from 2022Q3 and \longBDCyrtwo{} from 2023Q1 (Appendix Table~\ref{tab:coverage}). Each position is an XBRL context with an investment identifier and tagged values for fair value, cost, principal, spread and paid-in-kind (PIK) rate.
+
+The XBRL alone is not enough. Most BDCs do not tag the borrower's industry, and many do not tag a usable borrower name. The HTML version of the schedule prints both, as the row label or as section headers above the row. We therefore match each tagged fact to its row in the HTML table and read the row's text and the nearest header rows above it (Appendix~\ref{app:data}). We aggregate positions to \emph{units}: one BDC, one borrower and one lien class, with US-dollar principal and a mark between 2 and 125 cents. Borrowers are matched across BDCs and quarters by a normalized name key. At the end of 2025 there are \nUnits{} units and \nBorrowers{} borrowers (Table~\ref{tab:sample}). The main analysis uses first-lien loans.
+
+\input{tab_sample.tex}
+
+\paragraph{Software.} A borrower is software if the word ``software'' appears in its industry label, business description or name in a filing. The rule uses only text. Our notes date it before any mark was computed, but the repository history begins after the first results, so a reader cannot verify that order. As a secondary split we hand-coded the 112 largest software borrowers to the product categories that specific AI launches named and call these \emph{AI-targeted}; this split turns out not to separate (Section~\ref{sec:software}).
+
+\subsection{Market prices from bank-loan funds}
+
+Mutual funds, ETFs and closed-end funds that invest in leveraged loans file Form N-PORT every month, and the report for the last month of each fiscal quarter becomes public 60 days later. It lists every holding with its issuer, often its CUSIP (some funds report a placeholder of zeros, which we treat as missing), its principal and its value in US dollars, and classifies the value as Level 1, 2 or 3. For a loan, value divided by principal is the price the fund used. Loan funds strike a NAV every day from dealer quotes, so these prices are the closest public record of where each loan traded at each quarter end.
+
+We collected \longFundFilings{} N-PORT-P filings from 2022 to 2026 for \nFundsAll{} bank-loan funds and keep the \nFunds{} whose fiscal quarters end in March, June, September and December, so that every fund price falls on the same date as the BDC marks (Appendix Table~\ref{tab:funds}). \fundLevelTwo{} percent of their loan values are Level 2. A fund price change is always the change for the same fund's same loan, so changes in which funds hold which loans do not move it.
+
+\paragraph{Matching.} We apply the BDC name key to the fund issuer names and match exactly. At the end of 2025, \matchAllBorr{} of the \matchAllBorrAll{} first-lien BDC borrowers have a fund price, covering \matchAllFvShare{} percent of fair value; for software the figures are \matchSwBorr{} of \matchSwBorrAll{} borrowers and \matchSwFvShare{} percent (Table~\ref{tab:match}). The low rate is expected: most BDC loans are private loans to companies without syndicated debt, and the matched loans are mostly broadly syndicated loans that BDCs bought or helped arrange. A hand check of near-miss names (for example ``Holding'' against ``Holdings'') found missed matches worth about a tenth of the matched fair value; these loans sit in the unquoted group. We call a borrower \emph{quoted} in a quarter if it has a fund price at the start of the quarter.
+
+\begin{table}[htbp]\centering\small
+\caption{BDC first-lien borrowers with a fund price at the end of 2025}\label{tab:match}
+\begin{tabular}{lrrrr}\toprule
+ & Borrowers & with fund price & Fair value (\$bn) & with fund price (\%)\\\midrule
+Software & \matchSwBorrAll{} & \matchSwBorr{} & \matchSwFvAll{} & \matchSwFvShare{}\\
+Not software & \matchNonBorrAll{} & \matchNonBorr{} & \matchNonFvAll{} & \matchNonFvShare{}\\
+All & \matchAllBorrAll{} & \matchAllBorr{} & \matchAllFvAll{} & \matchAllFvShare{}\\
+\bottomrule\end{tabular}
+\begin{minipage}{.9\linewidth}\footnotesize\vspace{3pt}
+Notes: A borrower has a fund price if its name key equals the name key of a loan issuer in at least one of the \nFunds{} bank-loan funds' N-PORT reports for December 2025.
+\end{minipage}\end{table}
+
+The matches look right. If names were matched wrongly, or the BDC held a different instrument from the fund, the BDC mark and the fund price would differ. At the end of 2025 they are within one cent of each other for \withinOneSw{} percent of matched software units and \withinOneNon{} percent of others, and the median gap is at most \gapMedMax{} cents in every quarter (Appendix Table~\ref{tab:topsw} lists the largest software names).
+
+\section{Where a market price exists}\label{sec:quoted}
+
+We start with the borrowers that have both a BDC mark and a fund price. Table~\ref{tab:samebor} reports, for each quarter of 2025 and 2026, the par-weighted change in the fund price of the same fund's same loan, the change in the BDC mark on the same borrower, and the slope from regressing the BDC change on the fund change with BDC fixed effects and standard errors clustered by borrower.
+
+\input{tab_samebor.tex}
+
+In the 2026 shock quarter, fund prices of these software loans fell \sbSwTradedQone{} cents and BDC marks on the same \sbSwBorrQone{} borrowers fell \sbSwBdcQone{}. The slope is \PtSwQone{} for software (standard error \PtSwQoneSe{}) and \PtNonQone{} for other loans; pooled over the three windows after 2025 it is \PtPost{} (\PtPostSe{}), and pooled over the 2025 windows \PtPre{} (\PtPreSe{}). Figure~\ref{fig:passthrough} shows almost every borrower on the 45-degree line, and Figure~\ref{fig:traded} shows the marks tracking the fund prices at every step through 2026, down and back up. One window stands out: from March to June 2025 the slope is \PtQtwoTwentyFive{}. Loan prices fell sharply in early April 2025 on the US tariff announcements and recovered by June, and a slope below one would arise if some BDCs took quotes from a slightly different date. It does not recur.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.62\linewidth]{figs/fig_passthrough.pdf}
+\caption{BDC marks against fund prices for the same borrowers, change from the end of 2025 to the end of March 2026. One point per borrower; size shows BDC par. Changes are clipped at $-30$ and $+10$ cents.}\label{fig:passthrough}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{figs/fig_traded.pdf}
+\caption{Same borrowers over time: par-weighted change in the funds' prices of the same loans and in BDC marks, relative to the end of 2025.}\label{fig:traded}
+\end{figure}
+
+The same holds over the longer panel. Table~\ref{tab:marketwide} follows non-software first-lien loans from 2022Q3 to 2026Q3. The first two columns compare, quarter by quarter, the fund price change of quoted loans with the BDC mark change on the same loans. They track each other closely, and the slope of one on the other across the \mwQuarters{} quarters is \mwAllQ{}. This slope is a benchmark rather than a finding: BDCs and funds mark these loans from the same kind of dealer quotes.
+
+\paragraph{Other loans to a quoted borrower.} A BDC sometimes holds two loans to the same borrower: a term loan that the funds also hold and a second loan, such as a delayed-draw tranche, a separate first-lien facility or a junior loan, that they do not. We identify the fund-held loan by its maturity date (within two months of a fund loan's maturity). \sbPairs{} BDC--borrower pairs, \sbBorrows{} borrowers, hold both kinds at the end of 2025 and in March 2026. In the shock quarter the fund-held loan fell \sbFund{} cents and the other loan \sbOther{} cents on average (difference \sbDiff{}, standard error \sbDiffSe{}). This evidence is weak. A few distressed borrowers drive the averages; many of the other loans are second-lien loans of syndicated borrowers that may have dealer quotes of their own; and news about a borrower would move all its loans under any valuation method. Keeping only other first-lien loans leaves \sbFlPairs{} pairs (difference \sbFlDiff{}, standard error \sbFlDiffSe{}). We do not draw a conclusion from it.
+
+\section{Where no market price exists}\label{sec:unquoted}
+
+\subsection{Market-wide moves, 2022 to 2026}
+
+The other nine-tenths of the book have no quote in our fund data. For these we cannot observe the price of the same loan, but we can ask whether their marks move when the loan market moves. Table~\ref{tab:marketwide} and Figure~\ref{fig:aggregate} put the quarterly change in unquoted non-software marks next to the fund price change of quoted non-software loans held by the same BDCs. We use non-software loans to keep the 2026 sector shock out of this comparison.
+
+\input{tab_marketwide.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figs/fig_aggregate.pdf}
+\caption{Non-software first-lien loans held by the same BDCs: cumulative quarterly change since 2022Q3 in the funds' prices of quoted loans, in BDC marks on the same quoted loans, and in BDC marks on unquoted loans. Each quarter uses loans held at both its start and its end.}\label{fig:aggregate}
+\end{figure}
+
+Three episodes stand out. Leveraged-loan prices fell about \fundPreTagQtwo{} cents in the second quarter of 2022, before the XBRL tags begin, and recovered over the next two years: from 2022Q3 to \aggPeakQ{} the fund prices of quoted non-software loans rose a cumulative \aggFundPeak{} cents. Quoted BDC marks followed them up. Unquoted marks moved \aggUnqAtPeak{} cents over the same period. In the first quarter of 2025, fund prices fell \aggTariffFund{} cents, quoted marks \aggTariffMarkQ{} and unquoted marks \aggTariffMarkU{}. In the first quarter of 2026, which also hit non-software loans, the three figures are \aggQoneFund{}, \aggQoneMarkQ{} and \aggQoneMarkU{}.
+
+Across the \mwQuarters{} quarters, the slope of unquoted marks on the fund price change is \mwAllU{}, against \mwAllQ{} for quoted marks, a ratio of \mwAllRatio{} with a 95 percent interval of \mwAllLo{} to \mwAllHi{} from resampling quarters. Without 2026Q1 it is \mwNoQoneRatio{}. If unquoted marks responded with a delay, last quarter's price change would predict this quarter's mark change; its coefficient is \mwAllULag{}, and the two-quarter ratio is \mwAllTwoQ{} (\mwAllTwoQLo{} to \mwAllTwoQHi{}). With two lags the summed unquoted slope is \mwLagSumU{}, against \mwLagSumQ{} for quoted marks. So unquoted marks catch up a little, but far from fully.
+
+Three checks bear on whether \mwAllU{} is mechanically small. First, weighting: weighting unquoted loans equally rather than by par gives \mwEqU{}. Second, measurement error: the fund price index is an average over a few hundred loans and carries sampling noise. Building it from a random half of quoted borrowers and instrumenting it with the other half gives a median slope of \mwIvU{} over 200 splits (5th to 95th percentile \mwIvLo{} to \mwIvHi{}). The quoted slope is not attenuated in the same way, because quoted marks share the index's noise, so noise lowers the unquoted-to-quoted ratio by roughly a fifth at most. (For the first two lagged quarters, before the BDC tags begin, the fund change is an equal-weighted average over fund borrowers.) Third, the level: the slope measures co-movement, not a gap in levels. From 2022Q3 to 2026Q3 unquoted marks drifted down by \aggUnqEnd{} cents in total, more than the fund prices (\aggFundEnd{}) and the quoted marks (\aggQuotEnd{}); they did not end above the market path, they moved on their own path.
+
+There is a reading of this result that does not involve slow marks. Part of what moves syndicated loan prices, such as CLO demand and mutual fund flows, may not apply to private loans held to maturity, so a private loan's value need not follow the syndicated market one for one. The fair value standard asks for an exit price, which would include such market-wide effects, but one can argue about how much. The sector shock is useful because it is mainly about the borrowers' business rather than the market for their loans, though Section~\ref{sec:else} shows that the choice of benchmark still matters.
+
+\subsection{The 2026 software shock}\label{sec:software}
+
+\paragraph{Marks moved.} From the end of 2025 to the end of March 2026, first-lien software loans fell \rawSwQone{} cents per dollar of par and other loans \rawNonQone{} (Figure~\ref{fig:raw}). Within the same BDC, with standard errors clustered by borrower, software loans fell \didSwQone{} cents more than other loans (standard error \didSwSeQone{}; Table~\ref{tab:did}). Sectors that AI should not touch, such as health care services, consumer and industrial firms, moved like other non-software loans (\plcSector{} cents, standard error \plcSectorSe{}). Loans to firms in the categories that AI launches named fell \didTgWithin{} cents more than other software loans (standard error \didTgWithinSe{}); at the median the two groups fell \medianTg{} and \medianOsw{} cents. We therefore treat all of software as one treated group.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{figs/fig_raw_marks.pdf}
+\caption{First-lien marks by group, par-weighted, relative to the end of 2025.}\label{fig:raw}
+\end{figure}
+
+\input{tab_did.tex}
+
+\paragraph{Quoted and unquoted software loans.} Figure~\ref{fig:quoted} shows the four groups. Quoted software loans fell \meanSwQQone{} cents in the first quarter and \meanSwQQtwo{} by June; unquoted software loans fell \meanSwUQone{} and \meanSwUQtwo{}. Table~\ref{tab:quoted} puts this in a regression of each unit's mark change on a software dummy, a quoted dummy and their product, with BDC fixed effects. Differencing against non-software loans in the same group removes the general fall in loan prices in the first quarter. The software effect is \qUQone{} cents (standard error \qUSeQone{}) for unquoted loans and \qQQone{} cents (\qQSeQone{}) for quoted loans, a ratio of \qRatioQone{}. By June the effects are \qUQtwo{} and \qQQtwo{} cents (ratio \qRatioQtwo{}) and by September \qUQthree{} and \qQQthree{} (ratio \qRatioQthree{}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{figs/fig_quoted.pdf}
+\caption{BDC marks on first-lien loans with a fund price at the end of 2025 (quoted) and without one (unquoted), by sector, par-weighted, relative to the end of 2025.}\label{fig:quoted}
+\end{figure}
+
+\input{tab_quoted.tex}
+
+\paragraph{How precise is the fifth?} Table~\ref{tab:ratio} reports intervals for the ratio. Resampling borrowers gives \infBorLo{} to \infBorHi{}. Resampling the 27 BDCs gives \infBdcLo{} to \infBdcHi{}, and a wild bootstrap by BDC (percentile interval, null not imposed) gives \infWildLo{} to \infWildHi{}. Stacking the changes to March, June and September 2026 gives a ratio of \poolRatio{} (\infPoolLo{} to \infPoolHi{}). Fieller intervals, which allow for the ratio's skew, give \fiBorLo{} to \fiBorHi{} with borrower clusters and \fiBdcLo{} to \fiBdcHi{} with BDC clusters. Every interval for the headline ratio excludes one, though two of the alternatives below come close (par weights, and leaving out BCRED); the evidence is thinner than the number of loans suggests: the \nSwQuotedQone{} quoted software loans belong to \nSwQuotedBorr{} borrowers in ten BDCs, and BCRED holds \rbBcredN{} of them. A wild cluster bootstrap-t by BDC with the null imposed rejects equal quoted and unquoted software effects with $p=\wcrP{}$. Without BCRED the ratio is \rbNoBcredRatio{} (\rbNoBcredLo{} to \rbNoBcredHi{}); BCRED alone gives \rbBcredRatio{}.
+
+\paragraph{Other choices.} The headline regression weights each BDC--borrower loan equally. Weighting by par gives \rbParRatio{} (\rbParLo{} to \rbParHi{}), because large unquoted software loans were marked down more. The ratio also depends on where loans started. For loans marked at 98 cents or more at the end of 2025 it is \rbHiRatio{} (\rbHiLo{} to \rbHiHi{}). For loans already below 97 cents, unquoted software loans fell \rbLoU{} cents and quoted ones \rbLoQ{}, a ratio of \rbLoRatio{} from only \rbLoN{} quoted loans, with an interval from \rbLoLo{} to \rbLoHi{}. Since \smQBelow{} percent of quoted software loans but only \smUBelow{} percent of unquoted ones started below 97, the fifth is best read as a statement about performing loans. Counting a borrower as quoted if any of the 41 funds priced it at any report date from December 2024 to September 2026, a wide definition that also uses quote status after the shock, gives \rbAnyRatio{} (\rbAnyLo{} to \rbAnyHi{}).
+
+\input{tab_ratio.tex}
+
+\paragraph{Pre-trends over four years.} The long panel lets us check the comparison over \evNPre{} quarters before the shock. Figure~\ref{fig:event} plots, for each quarter from 2022Q3, the software effect relative to 2025Q4 separately for quoted and unquoted loans. Before 2026 none of the \evNPre{} unquoted coefficients and none of the quoted ones is significant at five percent. A joint test that all \evNPre{} are zero, stacking the long differences with borrower clusters, gives $p=\pjU{}$ for unquoted and $p=\pjQ{}$ for quoted loans. The largest are \evPreMaxU{} and \evPreMaxQ{} cents in absolute value; the quoted estimates rest on few loans and are noisy, so they cannot rule out pre-shock differences of half the size of the shock. After 2025 the quoted line drops and the unquoted one barely moves.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figs/fig_event.pdf}
+\caption{Software minus non-software change in marks relative to 2025Q4, same BDC, for loans with a fund price at 2025Q4 (quoted) and without one (unquoted), with 95 percent confidence intervals clustered by borrower. For quarters before 2025Q4 the change runs from that quarter to 2025Q4.}\label{fig:event}
+\end{figure}
+
+\paragraph{No catch-up.} If advisers were slow but caught up, unquoted software marks would keep falling after the first quarter while quoted ones stabilized. Quarter by quarter, the unquoted software effect was \winUQtwo{} cents in the second quarter (standard error \winUSeQtwo{}) and \winUQthree{} in the third (\winUSeQthree{}), against \winQQtwo{} and \winQQthree{} for quoted loans, which first fell further and then partly recovered with the market. The unquoted marks neither followed the further fall nor the recovery.
+
+\subsection{Are quoted and unquoted loans comparable?}\label{sec:fair}
+
+Quoted and unquoted software borrowers are different companies. Table~\ref{tab:balance} shows how. Quoted software loans are smaller positions within each BDC (geometric mean par \$\balParQ{}m against \$\balParU{}m), pay lower spreads (\balSpreadQ{} against \balSpreadU{} basis points), almost never pay PIK interest (against \balPikU{} percent of unquoted ones), and have fewer BDC lenders (\balHoldQ{} against \balHoldU{}). The direction in which these differences bias the ratio is not obvious: higher spreads and PIK mark riskier borrowers, which should fall more in a shock, not less.
+
+\input{tab_balance.tex}
+
+We reweight the unquoted loans so that their means on these characteristics, and the variance of starting mark and size, equal those of the quoted loans, separately for software and non-software (entropy balancing). The reweighted unquoted software markdown is \rwU{} cents against \rwQ{} for quoted loans, a ratio of \rwRatio{} (interval \rwLo{} to \rwHi{}; Table~\ref{tab:ratio}). This estimate is fragile. Overlap is poor: the \ebNsw{} unquoted software loans have an effective sample size of \ebAllEss{} under these weights, and one loan carries \ebAllMaxW{} percent of the total weight. Spread drives the weights, and our spread is mismeasured for some loans (an interest-rate floor read as the spread; venture loans quoted over the prime rate). Capping weights at ten times their mean gives \ebCapTenRatio{} (\ebCapTenLo{} to \ebCapTenHi{}); at five times, \ebCapFiveRatio{}. Balancing on every characteristic except spread gives \ebNoSpRatio{}, and on the starting mark alone \ebMarkRatio{}. Keeping only unquoted loans with spreads no higher than the 75th percentile of quoted loans gives \spRatio{}. Adding dummies for the end-2025 mark gives \qRatioBins{}, keeping only loans marked at 97 cents or more gives \qRatioPerf{}, and limiting the unquoted loans to large positions shared by two or more BDCs gives \bigRatio{}. Capped weights no longer balance the characteristics exactly, and the bootstrap draws do not check that each reweighting converged. Taken together, adjustments for observable differences put the ratio between about \ebCapFiveRatio{} and \spRatio{}. None of them makes it close to one, and none is a bound.
+
+What the comparison cannot do is give the correct mark for any one private loan, or show that the syndicated market is the right benchmark for it. Part of what moved syndicated software loan prices may have been specific to that market. What the comparison says is that the shock that markets priced into quoted software loans at about \qQQone{} cents relative to other loans was reflected in unquoted loans by the same lenders, in the same quarter, at about a fifth of that for loans marked near par, and at up to about two-fifths under other weightings.
+
+\section{Which lenders moved less}\label{sec:who}
+
+If unquoted marks are slow because advisers have reasons to keep NAV stable, the lag should be larger where those reasons are stronger. We test four BDC characteristics (the repository history does not show whether they were chosen before the results, so we treat the tests as exploratory): whether the BDC is non-traded, so that investors buy and redeem at NAV; whether it is internally managed, so that no adviser earns a fee on gross assets; its software share; and its leverage, measured as total liabilities over net assets from its balance sheet, since a lower NAV brings a BDC closer to its asset coverage limit. To give the non-traded test some power we add five more large non-traded BDCs (HLEND, OCIC, ADS, ASIF and GCRED) for this test only. Table~\ref{tab:het} reports the four tests.
+
+\input{tab_het.tex}
+
+Non-traded BDCs marked unquoted software loans down less, by \hetNt{} cents (standard error \hetNtSe{}), but this comes from one fund: ASIF marked its unquoted software loans up relative to other loans (\asifEff{} cents, standard error \asifEffSe{}). Without ASIF the difference is \hetNtNoAsif{} (\hetNtNoAsifSe{}). Even with ASIF the non-traded interaction would not survive a correction for testing four characteristics. Internal management (\hetInt{}, \hetIntSe{}), software share (\hetSws{}, \hetSwsSe{}) and leverage (\hetLev{}, \hetLevSe{}) do not predict the size of the markdown, though the standard errors are large relative to the unquoted effect of about one cent. We cannot tie the lag to an incentive that varies across BDCs. This is consistent with a view in which the lag comes from the common valuation method, a yield model calibrated to the loan's own terms and the borrower's reported earnings, but our tests cannot establish it.
+
+\section{What happened next}\label{sec:next}
+
+A small markdown would be harmless if the loans were in fact fine. Table~\ref{tab:outcomes} follows the software loans held at the end of 2025 to September 2026. Among the \ocFiveN{} unquoted software units marked down five cents or more in the first quarter, \ocFiveDeep{} percent were marked below 80 cents by September and \ocFiveExit{} percent had left the BDC's book, against \ocOneDeep{} and \ocOneExit{} percent for units marked down one to five cents. Part of this is mechanical, since a loan marked down five cents starts closer to 80. Still, the first-quarter markdowns pointed to the loans that would get worse, even if they were small.
+
+\input{tab_outcomes.tex}
+
+Loans that leave a BDC's book are mostly repaid. From 2025Q1 to 2026Q1, \exitParSwPre{} percent of unquoted software loans that left were marked at 99 cents or more in their last quarter, consistent with repayment at par. In the second and third quarters of 2026 the share fell to \exitParSwPost{} percent (\exitNSwPost{} exits), against \exitParNonPost{} percent for non-software loans, so more software exits came after a markdown. The schedules do not report exit proceeds, so we cannot say whether the exits happened at the marks.
+
+\section{What else changed}\label{sec:else}
+
+\paragraph{New loans.} If lenders believed AI had made software borrowers riskier, they would also charge more on new software loans and make fewer of them. A new tranche is a position that appears in a BDC's schedule for the first time. Regressing its spread on software, software times a post-2026Q1 dummy and BDC-by-quarter fixed effects, over \nNewTranche{} new tranches from 2022 to 2026, the change is \spreadDid{} basis points (standard error \spreadDidSe{}; Table~\ref{tab:nulls}); the 95 percent interval rules out increases above \spreadCIHi{} basis points. Lenders did cut new software lending, but with a delay. In the \nQtyBDC{} BDCs whose filings print industry headers every quarter, software's share of borrowers new to a BDC, relative to 2025, changed by \qtyQone{} percentage points in the first quarter of 2026 (standard error \qtyQoneSe{}), \qtyQtwo{} (\qtyQtwoSe{}) in the second and \qtyQthree{} (\qtyQthreeSe{}) in the third; weighting by par gives \qtyParQthree{} (\qtyParQthreeSe{}) in the third. With nine BDC clusters these standard errors are rough. Pooling the three quarters, as in Figure~\ref{fig:nulls}, gives \qtyDid{} (\qtyDidSe{}) and hides the drop. Since much first-quarter lending was committed before the shock, the third quarter is the better guide. The fall in software lending also means that the new software loans in the spread regression are a selected group.
+
+\paragraph{A private-market benchmark?} If new-loan spreads were the right benchmark for private software loans, the spread result would imply almost no markdown: an increase of at most \spreadCIHi{} basis points is worth well under a tenth of a cent on a loan with a duration of about three years, while unquoted software loans were marked down \qUQone{} cents relative to other loans. We do not read it that way. Lenders made far fewer new software loans by the third quarter, so the loans still made are those lenders were most willing to make, and their spreads say little about the value of loans made before the shock. But the point shows that the benchmark matters: against syndicated prices unquoted marks moved about a fifth as much, and against new private loans they moved more.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figs/fig_marks_not_prices.pdf}
+\caption{Software against other loans, after versus before 2026Q1, with 95 percent confidence intervals. Left: mark change, same BDC. Middle: spread on new first-lien tranches. Right: software share of borrowers new to a BDC, 2026Q1--Q3 pooled (the drop is concentrated in 2026Q3; see text).}\label{fig:nulls}
+\end{figure}
+
+\input{tab_nulls.tex}
+
+\paragraph{Listed BDC shares.} In the first quarter of 2026 the average listed BDC's share returned $-$\bdcPriceQone{} percent and its NAV \bdcNavQone{} percent (Table~\ref{tab:pricenav}, Figure~\ref{fig:pricenav}). Across \nBDCprice{} BDCs, a 10-point higher software share predicts a \navSlopeTen{}-point lower NAV return, so NAVs did respond to software exposure, as the loan-level marks do. If NAVs follow the market mainly on the quoted tenth of the book, they will move less than share prices, which investors set for the whole book.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\linewidth]{figs/fig_price_nav.pdf}
+\caption{Mean quarterly total return of listed BDC shares and of their NAV per share.}\label{fig:pricenav}
+\end{figure}
+
+\input{tab_price_nav.tex}
+
+\paragraph{A model benchmark.} Before we had the fund prices, our benchmark was a structural model. In the \citet{merton1974} model a fall in asset value maps into a fall in debt value that depends on leverage and asset volatility. Feeding it 0.9 times the first-quarter return of listed peers in each AI-targeted category, with leverage 0.45 and asset volatility 0.41 (a credit spread of \mertonBaseSpread{} basis points), the median ratio of actual to model markdown across 12 categories is \mertonRatioMed{}, close to the fund-price ratio. But the model markdown ranges from \mertonLo{} to \mertonHi{} cents across reasonable calibrations (Table~\ref{tab:merton}, Figure~\ref{fig:merton}), so the model alone cannot say whether the marks were too small. We keep it as a secondary check.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.72\linewidth]{figs/fig_merton.pdf}
+\caption{Merton markdown for the mean AI-targeted peer basket shock in 2026Q1 under different calibrations, against the credit spread each calibration implies. Horizontal lines: actual par-weighted change for AI-targeted software and for all software.}\label{fig:merton}
+\end{figure}
+
+\input{tab_merton.tex}
+
+\section{Limits}\label{sec:limits}
+
+\paragraph{Different borrowers and different markets.} The quoted-versus-unquoted comparison uses different borrowers, and quoted loans trade in the syndicated market while unquoted loans do not. The absence of significant pre-trends over \evNPre{} quarters (joint $p=\pjU{}$ for unquoted and $\pjQ{}$ for quoted loans) and the reweighting checks limit the first concern; the ratio ranges from about \ebCapFiveRatio{} to \spRatio{} across them, and may be higher, though it is imprecise, for loans that started below 97 cents. The second concern we cannot test: if part of the fall in syndicated software loan prices reflected selling specific to that market, the right benchmark for a private loan moved less than the quoted prices did. The same-borrower evidence, which could separate the two, covers only \sbPairs{} pairs and is not conclusive.
+
+\paragraph{The 2022 selloff.} The XBRL tags start in 2022Q3, after most of the 2022 fall in loan prices. We see the recovery but not the fall, so we cannot say whether unquoted marks fell in 2022 and stayed down.
+
+\paragraph{Industry shocks before 2026.} We also tried to estimate the response of unquoted marks to industry-level moves in quoted prices, with lags, across 11 industries and all quarters (Appendix Table~\ref{tab:industry}). Before 2026 the industry indexes carry almost no common signal: even quoted loans load on their own industry's index with a coefficient of \indPreQ{} (standard error \indPreQSe{}). This test therefore has no power outside the software shock, and we do not use it.
+
+\paragraph{Matching and coverage.} We match on names because BDCs do not report CUSIPs; the near-identical marks and prices of matched loans suggest false matches are rare. Missed matches, and loans quoted by dealers but not held by our 14 funds, put some quoted loans in the unquoted group. Widening the quoted group to any price in any of the 41 funds raises the ratio from \qRatioQone{} to \rbAnyRatio{}. Non-US-dollar loans are excluded, non-accrual status is rarely tagged, and private funds that do not file with the SEC may mark differently.
+
+\section{Conclusion}
+
+BDCs mark loans with a market price close to that price, in both directions, with a slope near one in most quarters. For the nine-tenths of their lending without a price in our data, marks follow the loan market only weakly: over four years the slope of their quarterly changes on quoted price changes is between \mwAllU{} and \mwEqU{} in the same quarter, depending on weights, and about \mwLagSumU{} with two lags. When AI launches cut the value of software firms in early 2026, unquoted software loans were marked down about a fifth as much as quoted software loans held by the same lenders (\qRatioQone{}, interval \infBorLo{} to \infBorHi{}), for loans marked near par, with estimates up to about two-fifths under other weightings and an imprecise, higher ratio for loans already marked below 97 cents; they stayed there through September. Whether the syndicated market is the right benchmark for a private loan is a question our data cannot settle. Investors who buy and redeem at NAV, and lenders who lend against it, should read a BDC's NAV as close to market on its quoted loans and as a slower-moving estimate on the rest.
+
+\paragraph{Data and code.} All data come from public SEC filings and public price sources. Code and derived data are at \url{https://github.com/Nyxius-Labs/private-credit-software-marks}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\theHtable}{A\arabic{table}}
+\renewcommand{\theHfigure}{A\arabic{figure}}
+
+\section{Data construction}\label{app:data}
+
+\paragraph{Filings.} For each BDC we read the EDGAR submissions file and keep the first 10-Q or 10-K for each period end from September 2022 to September 2026. We download the XBRL instance and the primary HTML document. Six filings have no XBRL instance (OBDC and PSEC 2023Q3, MSDL, OTF and NCDL 2022Q3, and MFIC's 2022 transition period); KBDC has no tagged positions before 2025Q2.
+
+\paragraph{From facts to rows.} Each position in the XBRL instance is a context with a member on the \texttt{InvestmentIdentifierAxis} at the period end. We read \texttt{InvestmentOwnedAtFairValue}, \texttt{InvestmentOwnedAtCost}, \texttt{InvestmentOwnedBalancePrincipalAmount}, the interest rate, the spread and \texttt{InvestmentInterestRatePaidInKind}. In the inline HTML each tagged value sits in a table cell; we find the cell by its context reference, take its row, and record the row's text and the text of the nearest rows above it that have no numbers (section headers). FDUS, MAIN and NMFC print the borrower in a header row above its tranches. TSLX does not tag principal; we read it from the identifier text.
+
+\paragraph{Lien class and industry.} We classify each position from its identifier and row text (first lien, second lien, subordinated or unsecured, equity), and use the section headers for BDCs that print the class only there. For the industry test in Appendix Table~\ref{tab:industry} we map the BDCs' own industry headers to 11 groups by keyword, plus a residual group that the test leaves out.
+
+\paragraph{Fund holdings.} From each N-PORT-P we read every holding with asset category \texttt{LON}, or whose title contains ``loan''. The price of a holding is value in US dollars divided by principal balance. We drop second-lien titles and prices outside 20 to 110 cents, and sum rows of the same fund, loan and date. One fund (SAMBX) dated five reports on the last business day of a quarter rather than on the calendar quarter end; we treat them as quarter-end reports.
+
+\paragraph{Non-traded BDCs added for Section~\ref{sec:who}.} HPS Corporate Lending Fund (HLEND), Blue Owl Credit Income Corp.\ (OCIC), Apollo Debt Solutions BDC (ADS), Ares Strategic Income Fund (ASIF) and Golub Capital Private Credit Fund (GCRED), 2025Q1 to 2026Q3. HLEND and ASIF print the lien class only in headers our parser does not reach, so for these five we treat all debt rows that are not labelled second lien, subordinated or equity as first lien.
+
+\input{tab_coverage.tex}
+
+\input{tab_funds.tex}
+
+\input{tab_topsw.tex}
+
+\input{tab_industry.tex}
+
+\section{The Merton benchmark}\label{app:merton}
+
+Asset value $V$ starts at 1. Debt has face value $F=L e^{rT}$, so that $L$ is the default-free present value of debt per unit of assets. With $d_1=[\ln(V/F)+(r+\sigma_A^2/2)T]/(\sigma_A\sqrt{T})$ and $d_2=d_1-\sigma_A\sqrt{T}$, equity is $E=V N(d_1)-F e^{-rT}N(d_2)$ and debt is $D=V-E$. The model markdown in cents for an asset return $R_A$ is $98\,[D(1+R_A)/D(1)-1]$. The baseline uses $T=5$, $r=4\%$, $L=0.45$ and $\sigma_A=0.41$ (the mean 2025 equity volatility of the software peers, 0.46, times 0.9). \citet{blackcox1976} add a default barrier before maturity, which would raise the model markdown for a given shock.
+
+\section{Additional results}\label{app:more}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\linewidth]{figs/fig_did.pdf}
+\caption{Software against non-software loans in the same BDC, change relative to 2025Q4, with 95 percent confidence intervals (all-software coefficients from Table~\ref{tab:did}).}\label{fig:did}
+\end{figure}
+
+Figure~\ref{fig:did} plots the within-BDC software coefficients of Table~\ref{tab:did} by quarter.
+
+\paragraph{Disagreement among lenders.} For borrowers held by two or more BDCs, the standard deviation of marks across lenders on AI-targeted borrowers rose by \dispTg{} cents more than for non-software borrowers in the first quarter (standard error \dispTgSe{}). The same comparison in the last quarter of 2025 already gives \dispFake{} (\dispFakeSe{}), so the increase is modest.
+
+\paragraph{AI-targeted borrowers.} The larger mean markdown of AI-targeted loans comes from a few names: the five largest contributors account for \medContribFive{} of the \tgParMean{}-cent par-weighted fall, and Medallia alone, marked down \medalliaDmark{} cents on \$\medalliaPar{}bn of par, accounts for \medalliaContrib{} cents. Dropping the five AI-targeted borrowers with the largest markdowns reduces the targeted coefficient to \dropFive{} cents (standard error \dropFiveSe{}).
+\end{document}

@@ -1,0 +1,17 @@
+data/raw/
+__pycache__/
+*.pyc
+*.zip
+*.err
+# LaTeX build files (compile on Overleaf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+# parser intermediates: rebuilt by `make build` from data/raw/; not needed by `make results`
+data/holdings_xbrl.csv.gz
+data/holdings_text.csv.gz
+notes/
+.audit/

@@ -1,0 +1,52 @@
+ticker,bkey,tkey,period,fv,par,lien,fund_tranche,mark_0,mark_1,dmark,kind,software
+ARCC,corelogic,ARCC|corelogic|first_lien|24339,2025-12-31,6400000.0,6400000.0,first_lien,False,100.0,93.75,-6.25,other first-lien tranche,True
+ARCC,corelogic,ARCC|corelogic|second_lien|24354,2025-12-31,156600000.0,155700000.0,second_lien,True,100.578035,92.935132,-7.642903,fund-priced tranche,True
+ARCC,cornerstone ondemand,ARCC|cornerstone ondemand|first_lien|24322,2025-12-31,7600000.0,8400000.0,first_lien,False,90.47619,73.809524,-16.666667,other first-lien tranche,True
+ARCC,cornerstone ondemand,ARCC|cornerstone ondemand|first_lien|24346,2025-12-31,15000000.0,16400000.0,first_lien,True,91.463415,72.560976,-18.902439,fund-priced tranche,True
+ARCC,cornerstone ondemand,ARCC|cornerstone ondemand|second_lien|24358,2025-12-31,125100000.0,137500000.0,second_lien,False,90.981818,74.981818,-16.0,junior tranche,True
+ARCC,proofpoint,ARCC|proofpoint|first_lien|24344,2025-12-31,1000000.0,1000000.0,first_lien,True,100.0,90.0,-10.0,fund-priced tranche,True
+ARCC,proofpoint,ARCC|proofpoint|second_lien|24408,2025-12-31,104600000.0,105600000.0,second_lien,False,99.05303,95.988539,-3.064492,junior tranche,True
+ARCC,symplr software,ARCC|symplr software|first_lien|24336,2025-12-31,45000000.0,52900000.0,first_lien,True,85.066163,70.857143,-14.20902,fund-priced tranche,True
+ARCC,symplr software,ARCC|symplr software|second_lien|24348,2025-12-31,117000000.0,131300000.0,second_lien,False,89.108911,73.313116,-15.795795,junior tranche,True
+BCRED,boxer parent,BCRED|boxer parent|first_lien|24379,2025-12-31,72868000.0,72972000.0,first_lien,True,99.85748,92.991738,-6.865742,fund-priced tranche,True
+BCRED,boxer parent,BCRED|boxer parent|other|24391,2025-12-31,75972000.0,78594000.0,other,False,96.663867,84.25,-12.413867,junior tranche,True
+BCRED,ep purchaser,BCRED|ep purchaser|first_lien|24347,2025-12-31,6729000.0,9352000.0,first_lien,True,71.952524,63.531537,-8.420987,fund-priced tranche,True
+BCRED,ep purchaser,BCRED|ep purchaser|first_lien|24382,2025-12-31,5277000.0,5323000.0,first_lien,False,99.135826,97.580163,-1.555662,other first-lien tranche,True
+BCRED,kaseya,BCRED|kaseya|first_lien|24387,2025-12-31,127552000.0,127443000.0,first_lien,True,100.085528,90.067065,-10.018464,fund-priced tranche,True
+BCRED,kaseya,BCRED|kaseya|second_lien|24399,2025-12-31,122656000.0,125000000.0,second_lien,False,98.1248,80.4168,-17.708,junior tranche,True
+BCRED,omnia partners,BCRED|omnia partners|first_lien|24396,2025-12-31,41902000.0,41686000.0,first_lien,True,100.51816,100.040883,-0.477276,fund-priced tranche,False
+BCRED,omnia partners,BCRED|omnia partners|second_lien|24389,2025-12-31,252500000.0,252500000.0,second_lien,False,100.0,100.0,0.0,junior tranche,False
+BCRED,peraton,BCRED|peraton|first_lien|24338,2025-12-31,36389000.0,39120000.0,first_lien,True,93.018916,85.583991,-7.434925,fund-priced tranche,False
+BCRED,peraton,BCRED|peraton|second_lien|24350,2025-12-31,34292000.0,43259000.0,second_lien,False,79.271365,72.50052,-6.770845,junior tranche,False
+BCRED,pinnacle buyer,BCRED|pinnacle buyer|first_lien|24370,2025-12-31,4692000.0,4680000.0,first_lien,False,100.25641,99.705449,-0.550961,other first-lien tranche,False
+BCRED,pinnacle buyer,BCRED|pinnacle buyer|first_lien|24387,2025-12-31,1328000.0,1330000.0,first_lien,False,99.849624,98.747063,-1.102561,other first-lien tranche,False
+BCRED,pinnacle buyer,BCRED|pinnacle buyer|first_lien|24394,2025-12-31,10592000.0,10529000.0,first_lien,True,100.598347,100.284927,-0.31342,fund-priced tranche,False
+BCRED,project alpha intermediate holding,BCRED|project alpha intermediate holding|first_lien|24370,2025-12-31,86850000.0,86887000.0,first_lien,True,99.957416,76.227755,-23.729661,fund-priced tranche,True
+BCRED,project alpha intermediate holding,BCRED|project alpha intermediate holding|second_lien|24395,2025-12-31,47638000.0,49542000.0,second_lien,False,96.156796,61.349966,-34.806831,junior tranche,True
+BCRED,project leopard holdings,BCRED|project leopard holdings|first_lien|24331,2025-12-31,10389000.0,13509000.0,first_lien,False,76.904286,30.760523,-46.143763,other first-lien tranche,True
+BCRED,project leopard holdings,BCRED|project leopard holdings|first_lien|24355,2025-12-31,131238000.0,151664000.0,first_lien,True,86.532071,62.900187,-23.631884,fund-priced tranche,True
+BCRED,project ruby ultimate parent,BCRED|project ruby ultimate parent|first_lien|24339,2025-12-31,9397000.0,9360000.0,first_lien,True,100.395299,99.668023,-0.727276,fund-priced tranche,False
+BCRED,project ruby ultimate parent,BCRED|project ruby ultimate parent|other|24351,2025-12-31,100682000.0,100934000.0,other,False,99.750332,99.000337,-0.749995,junior tranche,False
+BCRED,proofpoint,BCRED|proofpoint|first_lien|24344,2025-12-31,34176000.0,33944000.0,first_lien,True,100.683479,96.961076,-3.722403,fund-priced tranche,True
+BCRED,proofpoint,BCRED|proofpoint|second_lien|24408,2025-12-31,41289000.0,41706000.0,second_lien,False,99.000144,95.499449,-3.500695,junior tranche,True
+BCRED,resideo funding,BCRED|resideo funding|first_lien|24378,2025-12-31,544000.0,542000.0,first_lien,False,100.369004,99.630314,-0.738689,other first-lien tranche,False
+BCRED,resideo funding,BCRED|resideo funding|first_lien|24392,2025-12-31,330000.0,329000.0,first_lien,True,100.303951,100.0,-0.303951,fund-priced tranche,False
+BCRED,resideo funding,BCRED|resideo funding|other|24392,2025-12-31,6721000.0,6696000.0,other,True,100.373357,99.880222,-0.493136,fund-priced tranche,False
+BCRED,vision solutions,BCRED|vision solutions|first_lien|24340,2025-12-31,64250000.0,68846000.0,first_lien,True,93.324231,77.750515,-15.573716,fund-priced tranche,True
+BCRED,vision solutions,BCRED|vision solutions|other|24352,2025-12-31,23695000.0,24942000.0,other,False,95.000401,71.686312,-23.314089,junior tranche,True
+BCRED,vision solutions,BCRED|vision solutions|second_lien|24352,2025-12-31,39367000.0,41439000.0,second_lien,False,94.999879,71.688506,-23.311373,junior tranche,True
+BXSL,project ruby ultimate parent,BXSL|project ruby ultimate parent|first_lien|24339,2025-12-31,8280000.0,8248000.0,first_lien,True,100.387973,99.671812,-0.716161,fund-priced tranche,False
+BXSL,project ruby ultimate parent,BXSL|project ruby ultimate parent|second_lien|24351,2025-12-31,998000.0,1000000.0,second_lien,False,99.8,99.0,-0.8,junior tranche,False
+BXSL,thevelia us,BXSL|thevelia us|first_lien|24354,2025-12-31,1277000.0,1270000.0,first_lien,True,100.551181,98.342541,-2.20864,fund-priced tranche,False
+BXSL,thevelia us,BXSL|thevelia us|other|24390,2025-12-31,4920000.0,4920000.0,other,False,100.0,100.0,0.0,junior tranche,False
+GBDC,deerfield dakota holding,GBDC|deerfield dakota holding|first_lien|24388,2025-12-31,19829000.0,19829000.0,first_lien,False,100.0,98.517323,-1.482677,other first-lien tranche,False
+GBDC,deerfield dakota holding,GBDC|deerfield dakota holding|first_lien|24393,2025-12-31,1844000.0,1844000.0,first_lien,True,100.0,98.886532,-1.113468,fund-priced tranche,False
+OBDC,conair holdings,OBDC|conair holdings|first_lien|24341,2025-12-31,6360000.0,12409000.0,first_lien,True,51.253123,69.570136,18.317013,fund-priced tranche,False
+OBDC,conair holdings,OBDC|conair holdings|second_lien|24353,2025-12-31,72727000.0,161616000.0,second_lien,False,44.999876,60.000248,15.000371,junior tranche,False
+OTF,kaseya,OTF|kaseya|first_lien|24387,2025-12-31,69482000.0,69475000.0,first_lien,True,100.010076,93.12987,-6.880205,fund-priced tranche,True
+OTF,kaseya,OTF|kaseya|second_lien|24399,2025-12-31,19417000.0,19884000.0,second_lien,False,97.651378,79.078656,-18.572722,junior tranche,True
+OTF,proofpoint,OTF|proofpoint|first_lien|24344,2025-12-31,3148000.0,3135000.0,first_lien,True,100.414673,96.674129,-3.740544,fund-priced tranche,True
+OTF,proofpoint,OTF|proofpoint|second_lien|24408,2025-12-31,66014000.0,66014000.0,second_lien,False,100.0,94.749599,-5.250401,junior tranche,True
+PSEC,rising tide holdings,PSEC|rising tide holdings|first_lien|24329,2025-12-31,1294000.0,1294000.0,first_lien,False,100.0,100.0,0.0,other first-lien tranche,False
+PSEC,rising tide holdings,PSEC|rising tide holdings|first_lien|24342,2025-12-31,2189000.0,2545000.0,first_lien,True,86.011788,82.493369,-3.518419,fund-priced tranche,False
+PSEC,rising tide holdings,PSEC|rising tide holdings|second_lien|24342,2025-12-31,3551000.0,6579000.0,second_lien,True,53.974768,52.406259,-1.568509,fund-priced tranche,False

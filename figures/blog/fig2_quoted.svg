@@ -1,0 +1,51 @@
+<svg viewBox="0 0 660 360" role="img" aria-label="BDC marks on software loans with and without a market price" font-family="Source Serif 4, Georgia, serif">
+<rect x="399.2" y="40" width="88.3" height="260" fill="#1a1a1a"/>
+<text x="443.3" y="54" font-size="12" fill="#8c8c8c" text-anchor="middle">AI launches</text>
+<line x1="70" x2="640" y1="282.7" y2="282.7" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="286.7" font-size="12" fill="#8c8c8c" text-anchor="end">-12¢</text>
+<line x1="70" x2="640" y1="230.7" y2="230.7" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="234.7" font-size="12" fill="#8c8c8c" text-anchor="end">-9¢</text>
+<line x1="70" x2="640" y1="178.7" y2="178.7" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="182.7" font-size="12" fill="#8c8c8c" text-anchor="end">-6¢</text>
+<line x1="70" x2="640" y1="126.7" y2="126.7" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="130.7" font-size="12" fill="#8c8c8c" text-anchor="end">-3¢</text>
+<line x1="70" x2="640" y1="74.7" y2="74.7" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="78.7" font-size="12" fill="#8c8c8c" text-anchor="end">0</text>
+<text x="90.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q1 25</text>
+<text x="178.3" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q2 25</text>
+<text x="266.7" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q3 25</text>
+<text x="355.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q4 25</text>
+<text x="443.3" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q1 26</text>
+<text x="531.7" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q2 26</text>
+<text x="628.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="end">Q3 26</text>
+<polyline fill="none" stroke="#5c5c5c" stroke-width="2.2" points="90.0,83.8 178.3,66.1 266.7,73.9 355.0,74.7 443.3,118.7 531.7,116.3 620.0,86.2"/>
+<circle cx="90.0" cy="83.8" r="3" fill="#5c5c5c"/>
+<circle cx="178.3" cy="66.1" r="3" fill="#5c5c5c"/>
+<circle cx="266.7" cy="73.9" r="3" fill="#5c5c5c"/>
+<circle cx="355.0" cy="74.7" r="3" fill="#5c5c5c"/>
+<circle cx="443.3" cy="118.7" r="3" fill="#5c5c5c"/>
+<circle cx="531.7" cy="116.3" r="3" fill="#5c5c5c"/>
+<circle cx="620.0" cy="86.2" r="3" fill="#5c5c5c"/>
+<polyline fill="none" stroke="#8c8c8c" stroke-width="2.2" points="90.0,63.8 178.3,66.7 266.7,69.9 355.0,74.7 443.3,104.9 531.7,125.8 620.0,97.2"/>
+<circle cx="90.0" cy="63.8" r="3" fill="#8c8c8c"/>
+<circle cx="178.3" cy="66.7" r="3" fill="#8c8c8c"/>
+<circle cx="266.7" cy="69.9" r="3" fill="#8c8c8c"/>
+<circle cx="355.0" cy="74.7" r="3" fill="#8c8c8c"/>
+<circle cx="443.3" cy="104.9" r="3" fill="#8c8c8c"/>
+<circle cx="531.7" cy="125.8" r="3" fill="#8c8c8c"/>
+<circle cx="620.0" cy="97.2" r="3" fill="#8c8c8c"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="2.2" points="90.0,64.3 178.3,53.0 266.7,59.6 355.0,74.7 443.3,212.9 531.7,278.7 620.0,230.9"/>
+<circle cx="90.0" cy="64.3" r="3" fill="#ffffff"/>
+<circle cx="178.3" cy="53.0" r="3" fill="#ffffff"/>
+<circle cx="266.7" cy="59.6" r="3" fill="#ffffff"/>
+<circle cx="355.0" cy="74.7" r="3" fill="#ffffff"/>
+<circle cx="443.3" cy="212.9" r="3" fill="#ffffff"/>
+<circle cx="531.7" cy="278.7" r="3" fill="#ffffff"/>
+<circle cx="620.0" cy="230.9" r="3" fill="#ffffff"/>
+<line x1="70" x2="94" y1="16" y2="16" stroke="#ffffff" stroke-width="2"/>
+<text x="100" y="20" font-size="13" fill="#ffffff">Software, quoted</text>
+<line x1="240.0" x2="264.0" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
+<text x="270.0" y="20" font-size="13" fill="#ffffff">Software, unquoted</text>
+<line x1="424.0" x2="448.0" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
+<text x="454.0" y="20" font-size="13" fill="#ffffff">Other, quoted</text>
+</svg>

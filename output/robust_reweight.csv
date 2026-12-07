@@ -1,0 +1,6 @@
+spec,converged,ess_sw_unquoted,n_sw_unquoted,max_weight_share_sw,b_unquoted,b_quoted,ratio,lo,hi
+all covariates (paper),True,43.382914,925,0.093655,-2.224172,-5.521145,0.402846,0.194092,0.763765
+"all covariates, weights capped at 10x mean",True,149.006054,925,0.015415,-1.168083,-5.554643,0.21029,0.096139,0.514546
+"all covariates, weights capped at 5x mean",True,226.994019,925,0.009153,-0.937122,-5.527415,0.169541,0.085878,0.443578
+all covariates except spread,True,336.334295,925,0.017396,-1.145057,-5.453787,0.209956,0.065441,0.378211
+starting mark only,True,762.759745,925,0.003323,-1.797073,-5.269802,0.341013,0.148163,0.622168

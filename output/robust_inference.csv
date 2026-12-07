@@ -1,0 +1,4 @@
+method,lo,hi,t,p
+"Fieller, borrower clusters",0.070946,0.352881,,
+"Fieller, BDC clusters",0.090798,0.303602,,
+"wild cluster restricted bootstrap-t by BDC (27 BDCs, 1,999 Webb draws): H0 quoted = unquoted",,,-6.468704,0.027514

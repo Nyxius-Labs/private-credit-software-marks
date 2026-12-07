@@ -1,0 +1,8 @@
+spec,slope
+"par-weighted unquoted, same quarter (paper)",0.039357
+"equal-weighted unquoted, same quarter",0.100703
+"unquoted, sum of slopes on lags 0-2",0.222587
+"quoted, sum of slopes on lags 0-2",0.913484
+"unquoted, split-sample IV (median of 200 splits)",0.049717
+"unquoted, split-sample IV, 5th percentile",-0.004164
+"unquoted, split-sample IV, 95th percentile",0.105161

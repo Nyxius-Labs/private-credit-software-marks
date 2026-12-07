@@ -1,0 +1,60 @@
+<svg viewBox="0 0 660 360" role="img" aria-label="Loan prices and BDC marks on loans without a price, 2022 to 2026" font-family="Source Serif 4, Georgia, serif">
+<rect x="537.2" y="40" width="33.1" height="260" fill="#1a1a1a"/>
+<text x="553.8" y="54" font-size="12" fill="#8c8c8c" text-anchor="middle">Q1 26</text>
+<line x1="70" x2="640" y1="277.1" y2="277.1" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="281.1" font-size="12" fill="#8c8c8c" text-anchor="end">-2¢</text>
+<line x1="70" x2="640" y1="200.6" y2="200.6" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="204.6" font-size="12" fill="#8c8c8c" text-anchor="end">0</text>
+<line x1="70" x2="640" y1="124.1" y2="124.1" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="128.1" font-size="12" fill="#8c8c8c" text-anchor="end">+2¢</text>
+<line x1="70" x2="640" y1="47.6" y2="47.6" stroke="#2a2a2a" stroke-width="1"/>
+<text x="62" y="51.6" font-size="12" fill="#8c8c8c" text-anchor="end">+4¢</text>
+<text x="90.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q3 22</text>
+<text x="222.5" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q3 23</text>
+<text x="355.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q3 24</text>
+<text x="487.5" y="320" font-size="12" fill="#8c8c8c" text-anchor="middle">Q3 25</text>
+<text x="628.0" y="320" font-size="12" fill="#8c8c8c" text-anchor="end">Q3 26</text>
+<polyline fill="none" stroke="#5c5c5c" stroke-width="1.6" stroke-dasharray="5 4" points="90.0,200.6 123.1,193.9 156.2,143.2 189.4,149.0 222.5,87.5 255.6,64.3 288.8,60.7 321.9,81.9 355.0,85.2 388.1,88.1 421.2,153.6 454.4,114.4 487.5,135.2 520.6,150.4 553.8,258.9 586.9,232.0 620.0,226.8"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="2.2" points="90.0,200.6 123.1,203.9 156.2,176.8 189.4,175.0 222.5,115.7 255.6,83.7 288.8,75.8 321.9,79.7 355.0,83.3 388.1,89.6 421.2,154.4 454.4,123.2 487.5,144.6 520.6,162.3 553.8,272.2 586.9,243.6 620.0,236.2"/>
+<circle cx="90.0" cy="200.6" r="3" fill="#ffffff"/>
+<circle cx="123.1" cy="203.9" r="3" fill="#ffffff"/>
+<circle cx="156.2" cy="176.8" r="3" fill="#ffffff"/>
+<circle cx="189.4" cy="175.0" r="3" fill="#ffffff"/>
+<circle cx="222.5" cy="115.7" r="3" fill="#ffffff"/>
+<circle cx="255.6" cy="83.7" r="3" fill="#ffffff"/>
+<circle cx="288.8" cy="75.8" r="3" fill="#ffffff"/>
+<circle cx="321.9" cy="79.7" r="3" fill="#ffffff"/>
+<circle cx="355.0" cy="83.3" r="3" fill="#ffffff"/>
+<circle cx="388.1" cy="89.6" r="3" fill="#ffffff"/>
+<circle cx="421.2" cy="154.4" r="3" fill="#ffffff"/>
+<circle cx="454.4" cy="123.2" r="3" fill="#ffffff"/>
+<circle cx="487.5" cy="144.6" r="3" fill="#ffffff"/>
+<circle cx="520.6" cy="162.3" r="3" fill="#ffffff"/>
+<circle cx="553.8" cy="272.2" r="3" fill="#ffffff"/>
+<circle cx="586.9" cy="243.6" r="3" fill="#ffffff"/>
+<circle cx="620.0" cy="236.2" r="3" fill="#ffffff"/>
+<polyline fill="none" stroke="#8c8c8c" stroke-width="2.2" points="90.0,200.6 123.1,217.6 156.2,224.1 189.4,230.1 222.5,220.2 255.6,225.4 288.8,214.7 321.9,213.0 355.0,211.4 388.1,211.1 421.2,217.6 454.4,231.3 487.5,232.3 520.6,230.3 553.8,242.3 586.9,260.0 620.0,267.2"/>
+<circle cx="90.0" cy="200.6" r="3" fill="#8c8c8c"/>
+<circle cx="123.1" cy="217.6" r="3" fill="#8c8c8c"/>
+<circle cx="156.2" cy="224.1" r="3" fill="#8c8c8c"/>
+<circle cx="189.4" cy="230.1" r="3" fill="#8c8c8c"/>
+<circle cx="222.5" cy="220.2" r="3" fill="#8c8c8c"/>
+<circle cx="255.6" cy="225.4" r="3" fill="#8c8c8c"/>
+<circle cx="288.8" cy="214.7" r="3" fill="#8c8c8c"/>
+<circle cx="321.9" cy="213.0" r="3" fill="#8c8c8c"/>
+<circle cx="355.0" cy="211.4" r="3" fill="#8c8c8c"/>
+<circle cx="388.1" cy="211.1" r="3" fill="#8c8c8c"/>
+<circle cx="421.2" cy="217.6" r="3" fill="#8c8c8c"/>
+<circle cx="454.4" cy="231.3" r="3" fill="#8c8c8c"/>
+<circle cx="487.5" cy="232.3" r="3" fill="#8c8c8c"/>
+<circle cx="520.6" cy="230.3" r="3" fill="#8c8c8c"/>
+<circle cx="553.8" cy="242.3" r="3" fill="#8c8c8c"/>
+<circle cx="586.9" cy="260.0" r="3" fill="#8c8c8c"/>
+<circle cx="620.0" cy="267.2" r="3" fill="#8c8c8c"/>
+<line x1="70" x2="94" y1="16" y2="16" stroke="#ffffff" stroke-width="2"/>
+<text x="100" y="20" font-size="13" fill="#ffffff">Loan prices</text>
+<line x1="205.0" x2="229.0" y1="16" y2="16" stroke="#8c8c8c" stroke-width="2"/>
+<text x="235.0" y="20" font-size="13" fill="#ffffff">BDC marks, no price</text>
+<line x1="396.0" x2="420.0" y1="16" y2="16" stroke="#5c5c5c" stroke-width="2"/>
+<text x="426.0" y="20" font-size="13" fill="#ffffff">BDC marks, priced</text>
+</svg>

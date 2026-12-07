@@ -1,0 +1,4 @@
+sample,n,b_unquoted,b_quoted,ratio,lo,hi
+reweighted (entropy balancing),4727,-2.224172,-5.521145,0.402846,0.177111,0.732834
+unquoted limited to large loans shared by 2+ BDCs,2084,-1.092856,-5.295636,0.206369,0.062457,0.428876
+unquoted limited to spreads at or below the quoted 75th percentile,574,-2.168927,-5.245673,0.41347,0.161971,0.709277
