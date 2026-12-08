@@ -1,0 +1,10 @@
+outcome,control,n_bdc,b,se,ratio_to_quoted,ratio_lo,ratio_hi
+loan panel: unquoted units,none,32,-2.295677,0.579376,0.431482,0.218045,0.644918
+loan panel: unquoted units,panel_unquoted_nonsw,32,-1.25818,0.311565,0.23648,0.121703,0.351257
+loan panel: all units,none,32,-2.650122,0.579527,0.498101,0.284609,0.711593
+loan panel: all units,panel_unquoted_nonsw,32,-1.678664,0.373723,0.315512,0.177836,0.453188
+loan panel: unquoted first-lien units,panel_unq_nonsw_fl,32,-1.242516,0.223659,0.233536,0.151142,0.31593
+Level 3 roll-forward return,none,29,-3.548067,0.562974,0.666873,0.45948,0.874267
+Level 3 roll-forward return,panel_unquoted_nonsw,29,-3.31359,0.732908,0.622803,0.352807,0.892798
+panel_unquoted (roll-forward BDCs only),panel_unquoted_nonsw,29,-1.435878,0.279684,0.269879,0.166846,0.372912
+r_total (roll-forward BDCs only),panel_unquoted_nonsw,29,-3.31359,0.732908,0.622803,0.352807,0.892798

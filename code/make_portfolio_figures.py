@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 import re as _re
-# position count from output/results.md (was hard-coded as 86,463, a pre-audit value)
+# position count from output/results.md (was hard-coded as 86,463, an earlier value)
 N_POS = _re.search(r"Position rows with fair value, cost and principal: ([\d,]+)", (ROOT / "output/results.md").read_text()).group(1)
 OUT = ROOT / "output"
 FIG = ROOT / "figures/portfolio"

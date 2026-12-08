@@ -1,0 +1,5 @@
+sector,group,units,below97_pct,between97_98,no_spread
+software,quoted,73,30.137,1,1
+software,unquoted,925,11.784,31,38
+non-software,quoted,259,16.216,5,3
+non-software,unquoted,3470,18.79,163,439

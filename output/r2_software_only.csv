@@ -1,0 +1,6 @@
+sample,weights,mean_unquoted,mean_quoted,ratio_raw,within_bdc_quoted_minus_unquoted
+all 27 BDCs,unit,-1.71329,-7.633606,0.22444,-6.026739
+all 27 BDCs,par,-1.743135,-7.974536,0.218588,-6.474916
+ten BDCs with quoted software units,unit,-1.87766,-7.633606,0.245973,-6.026739
+ten BDCs with quoted software units,par,-1.719915,-7.974536,0.215676,-6.474916
+"ten BDCs, own-BDC unquoted mean matched to each quoted unit",unit,-1.609397,-7.633606,0.210831,-6.024209

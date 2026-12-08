@@ -2,16 +2,18 @@
 
 A loan-level panel of 27 business development companies (BDCs), built by parsing the XBRL and HTML schedules of investments in their SEC filings from 2022 Q3 to 2026 Q3, matched to the loan prices that bank-loan mutual funds, ETFs and closed-end funds report on SEC Form N-PORT. It asks how closely BDC loan marks follow the market, for loans with and without a market price, and uses the early-2026 software selloff after AI product launches as a sector test.
 
-- Paper: [`paper/main.tex`](paper/main.tex) (LaTeX; compile on Overleaf or with `pdflatex main && bibtex main && pdflatex main && pdflatex main`)
+- Paper: [`paper/main.tex`](paper/main.tex) and [`paper/main.pdf`](paper/main.pdf) (40 pages; compile with `tectonic main.tex`, or `pdflatex main && bibtex main && pdflatex main && pdflatex main`). The figures read `paper/data/`, which `python3 paper/scripts/prep_data.py` rebuilds from `output/`.
 - Article: [`writeup.md`](writeup.md); blog post: https://nyxius.io/blog/private-credit-software/
 
 ## Headline result
 
-(Revised in the 2026-12-07 rigor audit; see `rigor_report.md` for what changed and why.)
+(Revised on 2026-12-07 and 2026-12-08; the added analyses are listed below.)
 
 - **Where a loan has a market price, BDCs mark close to it.** Quoted BDC marks move almost one for one with the funds' prices of the same loans: slope 1.02 over 16 quarters (non-software), 0.93 (SE 0.04) for software loans in the 2026 shock quarter, 0.83 (SE 0.06) pooled over 2025.
 - **Where it has none in the fund data (more than 9 in 10 dollars), marks follow the loan market weakly.** Over 16 quarters the par-weighted slope of unquoted marks on fund price changes is 0.04 (ratio to the quoted slope 0.04, 95% interval −0.15 to 0.11); 0.10 with equal weights; 0.22 summed over the current and two previous quarters.
 - **A sector shock moved unquoted marks by about a fifth.** In 2026 Q1, net of other loans in the same BDCs, software loans were marked down 5.32 cents if quoted and 0.98 if unquoted: a ratio of 0.18 (borrower bootstrap 0.07 to 0.34; Fieller with BDC clusters 0.09 to 0.30). It was 0.15 in Q2 and 0.16 in Q3. The ratio is 0.26 with par weights, 0.16 for loans marked at 98 or more, and imprecise for loans already below 97. Reweighting on observables gives 0.17 to 0.40 depending on how extreme weights are handled; it is not a bound.
+- **Whether that is a lack of a price or the kind of loan is not settled.** Matching each quoted software loan to similar unquoted ones gives about 0.4 to 0.7 with a few defaulted loans winsorized and 0.63 to 0.98 without (0.79 to 0.93 and a 400 bp ratio of 0.73 without one lender); inside strata of BDC, spread and starting mark the quoted-minus-unquoted gap is 1.36 cents against 4.34 raw (p = 0.38), and that test detects only gaps of about 4.1 cents or more. The ratio is of the same order as the general slope of unquoted marks on loan prices (0.04 to 0.22), so the result need not be specific to AI news. Quoted loans leave the books faster (software 87% against 95% still held at 2026Q1), so estimates use survivors.
+- **The dollar figure is conditional.** The software markdown not passed through is $47 billion of unquoted software par times 5.42 cents times one minus the ratio: $1.9 billion at the par-weighted ratio of 0.26 (interval of the gap $0.1 to $4.1 billion), $1.4 billion at 0.45, $0.8 billion at 0.70 and zero at full pass-through. It holds only relative to syndicated prices; new private software loans did not widen in spread.
 
 ![Loan prices and BDC marks, 2022 to 2026](figures/portfolio/fig0_headline_marks_without_prices.png)
 
@@ -31,9 +33,9 @@ A loan-level panel of 27 business development companies (BDCs), built by parsing
 | Listed BDC share price vs NAV total return, 2026 Q1 | −8.6% vs 0.0% | `output/k3_bdc_regressions.csv` |
 | Actual / Merton markdown (secondary; depends on calibration) | median 0.16 | `output/k3_merton_vs_actual.csv` |
 
-## Added after the 2026-12-07 outside reviews
+## Added on 2026-12-07
 
-The headline ratio is unchanged (0.18). New analyses, each in its own script and wired into the Makefile (`output/rv_results.md`, `output/early_results.md`, `output/l3_results.md`, `output/interval_results.md`, `output/dollar_gap.log`):
+The headline ratio is unchanged (0.18). Analyses added on 2026-12-08 (matched samples, within-stratum randomization, cross-BDC like-for-like, listed-BDC returns, attrition, net tenders) are in `output/r2_*.csv` and `output/r2_results.md`, written by `code/review2_tests.py` (`make review2`). New analyses, each in its own script and wired into the Makefile (`output/rv_results.md`, `output/early_results.md`, `output/l3_results.md`, `output/interval_results.md`, `output/dollar_gap.log`):
 
 | Analysis | Result | Script / output |
 |---|---|---|
@@ -49,7 +51,7 @@ The headline ratio is unchanged (0.18). New analyses, each in its own script and
 | Level 3 roll-forward (no name matching; 628 BDC-quarters, 31 BDCs) | market-wide slope 0.21 (panel, same aggregation: 0.25); 2026Q1 across BDCs: ratio 0.67 (0.46–0.87), 0.62 (0.37–0.87) controlling for each BDC's unquoted non-software change; the same cross-BDC design on the loan panel gives 0.43. Both are above the within-BDC 0.18 partly because software-heavy BDCs also marked non-software loans down more; the gap between 0.67/0.62 and 0.43 is unexplained | `code/level3_rollforward.py`, `code/level3_tests.py` |
 | Reported Level 2 share vs quoted share | main sample (23 of 27 parsed): correlation 0.68, pooled Level 2 3.5% vs quoted 6.8%; with 4 non-traded BDCs added: 0.93, 7.1% vs 10.0%; BCRED 6.7% vs 12.3% | `output/level2_vs_quoted.csv` |
 | N-PORT level tags of 30 interval / tender-offer fund series | quoted borrowers they hold: 93% Level 2; unquoted: 94% Level 3; ratio with the Level 2 tag 0.23 | `code/interval_levels.py`, `output/interval_did.csv` |
-| Dollar NAV gap (vs syndicated prices) | par-weighted gap 3.99 ¢ on 2025Q4 par still held: $1.9bn at 2026Q1 (0.1–4.1), 1.5% of NAV; $3.3bn at Q2. Nets out the general move (2.44 ¢ within BDC), which adds $4.2bn across all unquoted par | `code/dollar_gap.py`, `output/dollar_gap.csv` |
+| Dollar NAV gap (vs syndicated prices) | par-weighted gap 3.99 ¢ on 2025Q4 par still held: $1.9bn at 2026Q1 (0.1–4.1), 1.5% of NAV; $3.3bn at Q2. The general move is not added: measured in levels it depends on the base date | `code/dollar_gap.py`, `output/dollar_gap.csv` |
 | Transfer to redeeming investors (Schedule TO, 6 non-traded BDCs, 18 tenders) | $355m (range 62–701, summing per-tender bounds) on $16.6bn repurchased, gross of subscriptions and reinvested distributions; 0.04–0.22% of NAV per tender | `code/fetch_tenders.py`, `output/dollar_transfer.csv` |
 
 The X thread draft was moved out of this repository.
@@ -105,7 +107,6 @@ Only quarter-end prices, dividends and 2025 volatilities derived from the Yahoo 
 │   ├── k1_new_loan_spreads.py, k2_quantity.py   new-loan spreads and lending mix
 │   ├── make_paper_figures.py, make_portfolio_figures.py, export_numbers.py
 │   ├── blog_figures.py, svg_preview.py         dark inline SVGs for the blog, with PNG previews
-│   └── scoop_check.py, scoop_check2.py          literature search used to position the paper
 ├── data/                    derived inputs (positions, classification, fund loans, BDC traits, prices); data/raw/ not tracked
 ├── output/                  results.md, traded_results.md, long_results.md and every CSV/log the paper quotes
 ├── figures/                 working charts; portfolio/ for writeup.md, blog/ for the blog SVGs

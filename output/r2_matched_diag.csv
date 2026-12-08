@@ -1,0 +1,4 @@
+match,units,weight,wide_quoted_pct,interval_L2_pct,interval_L3_pct,interval_not_held_pct,top_bdcs
+nn1,43,72.0,12.5,6.944,54.167,38.889,"BCRED 16, OBDC 16, OTF 15, HTGC 10"
+nn3,100,72.0,13.889,4.63,51.852,43.519,"OTF 15, HTGC 13, BCRED 12, OBDC 10"
+all unquoted software,925,925.0,3.676,0.865,56.432,42.703,

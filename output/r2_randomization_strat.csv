@@ -1,0 +1,7 @@
+sample,statistic,observed_did,null_mean,p_two_sided,p_one_sided,null_2_5,null_97_5,reps,quoted_sw_units_in_mixed_strata,quoted_sw_units,mixed_sw_strata,mixed_sw_strata_quoted_majority,quoted_units_in_quoted_majority_strata
+all 27 BDCs,pooled,-4.343512,-3.963571,0.411918,0.207558,-4.836457,-3.090797,5000,64,73,16,2,41
+all 27 BDCs,within,-1.358894,-0.004974,0.375325,0.188962,-2.892802,2.866924,5000,64,73,16,2,41
+without BCRED,pooled,-3.947785,-4.455948,0.646871,0.684463,-6.524123,-2.36872,5000,16,25,9,0,0
+without BCRED,within,0.842252,0.002708,0.732653,0.635873,-4.418549,4.379175,5000,16,25,9,0,0
+without HTGC,pooled,-4.343953,-3.974288,0.412717,0.205959,-4.851877,-3.088703,5000,64,73,16,2,41
+without HTGC,within,-1.358894,-0.043352,0.379524,0.187363,-2.920614,2.874859,5000,64,73,16,2,41

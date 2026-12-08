@@ -1,0 +1,11 @@
+match,unquoted,quoted,ratio,lo,hi
+"nn1, unquoted units quoted under the wide definition dropped",4.9193,5.3018,0.9279,0.0672,1.7028
+"nn3, unquoted units quoted under the wide definition dropped",3.6333,5.245,0.6927,0.0855,1.5879
+"nn1, winsorized at 1st/99th pct of all units",3.0378,5.123,0.593,0.1172,0.9612
+"nn3, winsorized at 1st/99th pct of all units",2.5361,5.0869,0.4986,0.1429,0.919
+"nn5, winsorized at 1st/99th pct of all units",2.2854,5.0727,0.4505,0.1212,0.8455
+"no matching (headline sample), winsorized at 1st/99th pct of all units",0.8186,5.1556,0.1588,,
+"cem, winsorized at 1st/99th pct of all units",3.5316,5.0445,0.7001,0.3155,1.1321
+"nn1, ai titan parent dropped",3.4863,5.2818,0.6601,0.082,1.1895
+"nn3, ai titan parent dropped",2.6874,5.2244,0.5144,0.0691,1.1098
+"nn5, ai titan parent dropped",2.5285,5.2187,0.4845,0.0793,1.0638

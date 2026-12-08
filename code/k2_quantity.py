@@ -39,7 +39,7 @@ for q0,q1 in zip(qs[:-1],qs[1:]):
     g=p0.set_index(['ticker','bkey']).loc[gone]
     rows.append(dict(q=str(q1),exit_rate_sw=len(g[g.sw])/max(1,p0.sw.sum()),exit_rate_non=len(g[~g.sw])/max(1,(~p0.sw).sum())))
 print('\nExit rates of BDC-borrower pairs:'); print(pd.DataFrame(rows).round(3).to_string())
-# quarter by quarter after the shock (added in the 2026-12-07 audit): 2026Q1 lending was largely committed before the shock
+# quarter by quarter after the shock (added 2026-12-07): 2026Q1 lending was largely committed before the shock
 for k in ['2026Q1','2026Q2','2026Q3']:
     nb['d'+k]=(nb.q==pd.Period(k)).astype(int)
 rows=[]

@@ -244,7 +244,7 @@ if (OUT / "l3_software.csv").exists():
     m = re.search(r"BCRED: Level 1 [\d.]+%, Level 2 ([\d.]+)%, Level 3 ([\d.]+)%; quoted share ([\d.]+)% \(all units\), ([\d.]+)% \(first lien\)", rmd)
     put("ltwoBcred", m.group(1)); put("ltwoBcredQ", m.group(3)); put("ltwoBcredQfl", m.group(4))
 
-# ---------------------------------------------------------------- added after the rigor round (2026-12-07)
+# ---------------------------------------------------------------- added after the first review round (2026-12-07)
 if (OUT / "rv_spread_cutoffs.csv").exists():
     sc = pd.read_csv(OUT / "rv_spread_cutoffs.csv")
     for cut, lab in [(375, "ThreeSevenFive"), (400, "FourHundred"), (449, "FourFourNine"), (450, "FourFifty")]:

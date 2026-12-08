@@ -1,0 +1,15 @@
+spec,ratio,lo,hi,y,hic
+Headline,0.1836,0.0747,0.3553,14,0.3553
+Par-weighted,0.2629,0.0513,0.9259,13,0.9259
+Starting mark $\geq 98$,0.163,0.0987,0.2658,12,0.2658
+Starting mark $< 97$,0.6381,-0.3895,3.5609,11,1.5
+Quoted at any date,0.2343,0.0838,0.48,10,0.48
+Without BCRED,0.2031,0.063,0.847,9,0.847
+BCRED only,0.1322,-0.0132,0.3076,8,0.3076
+Reweighted: all covariates,0.4028,0.1941,0.7638,7,0.7638
+Reweighted: cap 10$\times$,0.2103,0.0961,0.5145,6,0.5145
+Reweighted: cap 5$\times$,0.1695,0.0859,0.4436,5,0.4436
+Reweighted: no spread,0.21,0.0654,0.3782,4,0.3782
+Reweighted: start mark only,0.341,0.1482,0.6222,3,0.6222
+Large shared loans,0.2064,0.0625,0.4289,2,0.4289
+Spread $\leq$ quoted p75,0.4135,0.162,0.7093,1,0.7093

@@ -1,0 +1,3 @@
+regressor,nav_over_price,price_cents,nav_cents,lo,hi
+sw_nav,0.3106,13.526644,4.20138,0.114897,1.473439
+unq_sw_nav,0.283369,14.512874,4.112493,0.084185,1.590073

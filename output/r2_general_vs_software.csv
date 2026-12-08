@@ -1,0 +1,4 @@
+measure,value,unquoted,quoted
+"2026Q1 cross-section, non-software, unquoted / quoted mean change (unit weights)",0.314,-0.6855,-2.1835
+"2026Q1 cross-section, non-software, unquoted / quoted mean change (par weights)",0.1236,-0.3139,-2.5391
+"16 quarters, sum of lags 0-2, unquoted / quoted slope",,,

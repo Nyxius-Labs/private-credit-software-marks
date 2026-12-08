@@ -1,0 +1,7 @@
+group,borrowers,mean_fund_change,median_fund_change,se
+targeted,13.0,-9.4773,-6.5141,2.3926
+other software,62.0,-7.1545,-4.861,0.706
+targeted minus other,75.0,-2.3228,-1.6531,2.4946
+peer equity: mean of category baskets,15.0,-27.2162,-28.3963,
+peer equity: baskets weighted by targeted BDC borrowers,162.0,-25.4838,,
+IGV,,-24.2596,,

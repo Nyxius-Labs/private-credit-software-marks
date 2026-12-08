@@ -1,0 +1,4 @@
+effect,b,se_borrower,se_bdc,se_twoway
+unquoted software (beta),-0.976938,0.297631,0.232934,0.310356
+quoted software (beta+delta),-5.32045,0.991684,0.569584,0.800718
+ratio (delta method),0.183619,0.065588,0.052644,0.068332

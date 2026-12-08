@@ -1,0 +1,9 @@
+calibration,group,n,ltv_median,ltv_p25,ltv_p75,share_ltv_above_0_6,L_median
+asset vol = 0.9 x peer equity vol,quoted,72,0.4168,0.3714,0.4444,0.0417,0.492
+asset vol = 0.9 x peer equity vol,unquoted,874,0.5061,0.4702,0.5495,0.1522,0.6565
+asset vol 0.25,quoted,72,0.7123,0.6836,0.7378,0.9722,0.8486
+asset vol 0.25,unquoted,874,0.7809,0.7649,0.8079,0.9943,1.0027
+asset vol 0.35,quoted,72,0.5255,0.4944,0.554,0.0556,0.626
+asset vol 0.35,unquoted,874,0.6044,0.5854,0.6377,0.587,0.7761
+"asset vol = 0.9 x peer vol, half of spread is credit",quoted,72,0.3003,0.2677,0.3195,0.0,0.3277
+"asset vol = 0.9 x peer vol, half of spread is credit",unquoted,874,0.3633,0.3377,0.3948,0.0332,0.4142

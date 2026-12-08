@@ -6,10 +6,11 @@
 #                         long_panel.py runs the bootstraps)
 #   make paper-numbers  : write paper/numbers.tex and paper/tab_*.tex from output/
 #   make all            : results + paper-numbers
+#   make review2        : only the 2026-12-08 review analyses (code/review2_tests.py) and paper/numbers_review2.tex
 # Python 3.11+ with pandas, numpy, scipy, statsmodels, matplotlib. Override the interpreter with PY=...
 PY ?= python3
 
-.PHONY: all fetch build results paper-numbers
+.PHONY: all fetch build results paper-numbers review2
 all: results paper-numbers
 
 fetch:
@@ -51,6 +52,8 @@ results:
 	$(PY) code/interval_levels.py > output/interval_levels.log
 	$(PY) code/level3_tests.py > output/level3_tests.log
 	$(PY) code/dollar_gap.py > output/dollar_gap.log
+	# added after the 2026-12-08 reviews (~45 min: matched-sample bootstraps and stratified permutations)
+	$(PY) code/review2_tests.py > output/review2_tests.log
 	$(PY) code/make_portfolio_figures.py
 	$(PY) code/make_paper_figures.py
 	$(PY) code/blog_figures.py
@@ -59,3 +62,9 @@ results:
 paper-numbers:
 	$(PY) code/export_numbers.py
 	$(PY) code/export_review_numbers.py
+	$(PY) code/export_review2_numbers.py
+
+# only the 2026-12-08 review analyses and their macros (needs the outputs of `make results`)
+review2:
+	$(PY) code/review2_tests.py > output/review2_tests.log
+	$(PY) code/export_review2_numbers.py

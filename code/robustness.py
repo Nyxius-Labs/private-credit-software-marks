@@ -1,4 +1,4 @@
-"""Robustness checks for the 2026Q1 software ratio and the market-wide slope (added in the 2026-12-07 rigor audit).
+"""Robustness checks for the 2026Q1 software ratio and the market-wide slope (added 2026-12-07).
 
 Run from the repo root: python3 code/robustness.py   (offline; after long_panel.py, same inputs)
 Outputs: output/robust_ratio.csv, output/robust_reweight.csv, output/robust_marketwide.csv, output/robust_results.md

@@ -553,11 +553,11 @@ def maturity_ym(text, period):
 def same_borrower(fl, d, qkeys):
     pos = pd.read_csv(ROOT / "data/positions.csv.gz", usecols=["ticker", "period", "bkey", "lien", "fv", "par", "usd_par", "textblob"], low_memory=False)
     pos = pos[pos.period.isin([BASE, Q1]) & pos.usd_par & (pos.par > 0) & pos.bkey.isin(qkeys[BASE]) & ~pos.ticker.isin(EXTENSION)]
-    pos = pos[(pos.fv / pos.par > 0.02) & (pos.fv / pos.par <= 1.25)]   # same mark filter as the units (audit fix)
+    pos = pos[(pos.fv / pos.par > 0.02) & (pos.fv / pos.par <= 1.25)]   # same mark filter as the units (fix)
     pos["mat"] = [maturity_ym(t, p) for t, p in zip(pos.textblob, pos.period)]
     nl = pd.read_csv(ROOT / "data/nport_loans.csv.gz", usecols=["rep_date", "name", "maturity", "cusip", "fund", "balance", "val_usd", "cur", "units", "title"], low_memory=False)
     nl = nl[nl.rep_date.isin([BASE, Q1]) & (nl.cur == "USD") & (nl.units == "PA") & (nl.balance > 0)]
-    nl = nl[~nl.title.fillna("").str.contains(r"2nd lien|second lien|2nd-lien|second-lien", case=False)]   # as in fund_loans (audit fix)
+    nl = nl[~nl.title.fillna("").str.contains(r"2nd lien|second lien|2nd-lien|second-lien", case=False)]   # as in fund_loans (fix)
     from build_panel import clean_name, name_key
     nl["bkey"] = nl.name.fillna("").map(clean_name).map(name_key)
     nl = nl[nl.bkey.isin(qkeys[BASE])]

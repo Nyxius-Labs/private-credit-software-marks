@@ -1,0 +1,5 @@
+sector,group,units_2025q4,held_q1_pct,held_q2_pct,held_q3_pct,exits_by_q3,exits_last_mark_ge99_pct,exits_last_mark_lt90_pct
+software,quoted,84,86.905,79.762,73.81,22,50.0,18.182
+software,unquoted,972,95.165,92.901,89.609,101,66.337,9.901
+non-software,quoted,305,84.918,75.41,71.148,88,67.045,10.227
+non-software,unquoted,3622,95.803,91.331,86.444,491,69.857,13.238

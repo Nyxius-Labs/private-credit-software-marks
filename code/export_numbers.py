@@ -281,7 +281,7 @@ put("indAllRatio", num(ipa.loc["all quarters, all industries", "ratio_contemp"])
 put("indAllHi", num(ipa.loc["all quarters, all industries", "hi_contemp"]))
 put("indCumRatio", num(ipa.loc["all quarters, all industries", "ratio_cum"]))
 
-# ---------------- robustness (robustness.py, added in the 2026-12-07 audit)
+# ---------------- robustness (robustness.py, added 2026-12-07)
 rb = pd.read_csv(OUT / "robust_ratio.csv").set_index("spec")
 for lab, k in [("par-weighted", "Par"), ("starting mark >= 98", "Hi"), ("starting mark < 97", "Lo"),
                ("quoted = fund price at any report date 2024-12 to 2026-09", "Any"), ("without BCRED", "NoBcred"), ("BCRED only", "Bcred")]:
