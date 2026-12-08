@@ -9,10 +9,10 @@
 <rect x="250.0" y="35" width="305.0" height="18" fill="#ffffff"/>
 <line x1="530.6" x2="579.4" y1="44" y2="44" stroke="#8c8c8c" stroke-width="1.5"/>
 <text x="587.4" y="49" font-size="13" fill="#ffffff" text-anchor="start">0.93</text>
-<text x="238" y="107" font-size="13" fill="#ffffff" text-anchor="end">No price, software, reweighted</text>
-<rect x="250.0" y="93" width="131.8" height="18" fill="#8c8c8c"/>
-<line x1="308.0" x2="489.8" y1="102" y2="102" stroke="#8c8c8c" stroke-width="1.5"/>
-<text x="497.8" y="107" font-size="13" fill="#ffffff" text-anchor="start">0.40</text>
+<text x="238" y="107" font-size="13" fill="#ffffff" text-anchor="end">No price, software, ≤ 400 bp</text>
+<rect x="250.0" y="93" width="147.9" height="18" fill="#8c8c8c"/>
+<line x1="303.7" x2="526.4" y1="102" y2="102" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="534.4" y="107" font-size="13" fill="#ffffff" text-anchor="start">0.45</text>
 <text x="238" y="165" font-size="13" fill="#ffffff" text-anchor="end">No price, software shock</text>
 <rect x="250.0" y="151" width="60.1" height="18" fill="#8c8c8c"/>
 <line x1="273.5" x2="361.3" y1="160" y2="160" stroke="#8c8c8c" stroke-width="1.5"/>

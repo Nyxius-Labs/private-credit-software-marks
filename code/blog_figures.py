@@ -120,11 +120,12 @@ fig2 = chart(ser, [short(q) for q in Q7], -13, 2, [-12, -9, -6, -3, 0],
 # 3. The ratios: how much of the market move reached marks
 qd = pd.read_csv(OUT / "traded_quoted_did.csv").set_index(["window", "sample"])
 inf = pd.read_csv(OUT / "long_inference.csv")
-rw = pd.read_csv(OUT / "long_reweighted.csv")
+sc = pd.read_csv(OUT / "rv_spread_cutoffs.csv")
+sc = sc[(sc.cutoff_bp == 400) & (sc["sample"] == "all BDCs")].iloc[0]
 mw = pd.read_csv(OUT / "long_marketwide.csv").set_index("sample").loc["all 16 quarters"]
 pt = pd.read_csv(OUT / "traded_passthrough.csv").set_index("sample").loc["2025Q4 to 2026Q1: software"]
 rows = [("Quoted loans, same borrower", pt.b, pt.b - 1.96 * pt.se, pt.b + 1.96 * pt.se, INK),
-        ("No price, software, reweighted", rw.ratio.iloc[0], rw.lo.iloc[0], rw.hi.iloc[0], MUTED),
+        ("No price, software, ≤ 400 bp", sc.ratio, sc.lo, sc.hi, MUTED),
         ("No price, software shock", inf.ratio.iloc[0], inf.lo.iloc[0], inf.hi.iloc[0], MUTED),
         ("No price, market-wide moves", max(mw.ratio, 0.0), mw.ratio_lo, mw.ratio_hi, MUTED)]
 fig3 = bars(rows, "Response of BDC marks as a share of the benchmark move")
