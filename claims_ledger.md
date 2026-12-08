@@ -55,7 +55,7 @@ Final status of every row (REPRODUCED / changed / removed) is in rigor_report.md
 | D4 | AI-targeted vs other software -0.60 (0.65); medians -1.09/-1.06 | Sec 5.2 | `output/k2_did.csv`, results.md |
 | D5 | HEADLINE: Q1 software effect quoted -5.27 (SE 0.99), unquoted -0.98 (0.30), ratio 0.18 | Abstract, Sec 5.2 | `output/traded_quoted_did.csv` |
 | D6 | Q2 ratio 0.15 (-1.27/-8.60); Q3 ratio 0.17 (-0.93/-5.63) | Sec 5.2 | `output/traded_quoted_did.csv` |
-| D7 | Ratio CI: borrower bootstrap 0.07-0.34; BDC bootstrap 0.07-0.57; wild by BDC 0.10-0.29; pooled Q1-Q3 0.16 (0.07-0.31); "every interval excludes one by a wide margin" | Sec 5.2, tab_ratio | `output/long_inference.csv` |
+| D7 | Ratio CI: borrower bootstrap 0.07-0.34; BDC bootstrap 0.08-0.55; wild by BDC 0.10-0.29; pooled Q1-Q3 0.16 (0.07-0.31); "every interval excludes one by a wide margin" | Sec 5.2, tab_ratio | `output/long_inference.csv` |
 | D8 | Pre-trends: none of 13 pre-quarter coefficients significant at 5%; max |unq| 1.21, |q| 2.62 | Sec 5.2 | `output/long_event.csv` |
 | D9 | No catch-up: window effects Q2 unquoted -0.28 (0.22), Q3 +0.27 (0.23); quoted -2.46, +3.11 | Sec 5.2 | `output/long_windows.csv` |
 | D10 | Balance: par $16m vs $21m geometric mean; spread 353 vs 515 bp; PIK 0 vs 15%; holders 1.7 vs 3.4 | Sec 5.3, tab_balance | `output/long_balance.csv` |

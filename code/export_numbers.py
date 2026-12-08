@@ -286,7 +286,15 @@ rb = pd.read_csv(OUT / "robust_ratio.csv").set_index("spec")
 for lab, k in [("par-weighted", "Par"), ("starting mark >= 98", "Hi"), ("starting mark < 97", "Lo"),
                ("quoted = fund price at any report date 2024-12 to 2026-09", "Any"), ("without BCRED", "NoBcred"), ("BCRED only", "Bcred")]:
     r = rb.loc[lab]
-    put("rb" + k + "Ratio", num(r.ratio)); put("rb" + k + "Lo", f(r.lo)); put("rb" + k + "Hi", num(r.hi))
+    lo, hi = r.lo, r.hi
+    # One run per estimate: where review_tests.py resamples the same specification with more draws (2,000 borrower
+    # draws against 1,000 here), its interval is the one reported (final check, 2026-12-08).
+    sub = {"Par": ("all 27 BDCs", "par"), "NoBcred": ("without BCRED", "unit"), "Bcred": ("BCRED only", "unit")}
+    if k in sub and (OUT / "rv_ratio_subsets.csv").exists():
+        rv = pd.read_csv(OUT / "rv_ratio_subsets.csv")
+        rr = rv[(rv.spec == sub[k][0]) & (rv.weights == sub[k][1])].iloc[0]
+        lo, hi = rr.lo_borrower, rr.hi_borrower
+    put("rb" + k + "Ratio", num(r.ratio)); put("rb" + k + "Lo", f(lo)); put("rb" + k + "Hi", num(hi))
     put("rb" + k + "U", num(-r.b_unquoted)); put("rb" + k + "Q", num(-r.b_quoted)); put("rb" + k + "N", str(int(r.n_sw_quoted)))
 sm = pd.read_csv(OUT / "robust_startmark.csv").set_index("group")
 put("smQBelow", num(100 * sm.loc["software quoted", "share_below_97"], 0)); put("smUBelow", num(100 * sm.loc["software unquoted", "share_below_97"], 0))

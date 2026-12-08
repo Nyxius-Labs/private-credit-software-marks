@@ -46,6 +46,7 @@ results:
 	$(PY) code/robustness.py > output/robustness.log
 	# added after the 2026-12-07 review (review_tests.py ~8 min)
 	$(PY) code/review_tests.py > output/review_tests.log
+	$(PY) code/leave_one_out.py > output/rv_leave_one_out.log
 	$(PY) code/early_panel.py > output/early_panel.log
 	$(PY) code/interval_levels.py > output/interval_levels.log
 	$(PY) code/level3_tests.py > output/level3_tests.log

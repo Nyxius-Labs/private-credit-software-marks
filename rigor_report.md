@@ -115,18 +115,26 @@ The Reproducer rebuilt everything from `data/raw` (`make build`, `make results`,
 **Verdict: PASS after fixes.** Reduced audit: Reproducer, Methods Validator, Skeptic A and Claims-and-Citations, then
 one re-check round (Claims re-checker, Methods/Skeptic re-checker). No MAJOR finding is open.
 
-**Headline unchanged:** ratio 0.18 (borrower bootstrap 0.07-0.34, BDC bootstrap 0.08-0.57).
+**Headline unchanged:** ratio 0.18 (borrower bootstrap 0.07-0.34, BDC bootstrap 0.08-0.55; one run, `output/long_inference.csv`).
 
 **New results (real runs, `output/`):**
 - Randomization inference: p = 0.0001 within BDC x sector (minimum for 10,000 draws), 0.007 without BCRED; by borrower 0.0001 and 0.034 without BCRED.
-- Spread cut-offs: 0.21 at <=450 bp (481 first-lien units at exactly 450), 0.33 at <=449, 0.45 (0.16-0.84) at <=400; without HTGC intervals at <=400 include one. The gap narrows, imprecisely, among the lowest-spread loans.
+- Spread cut-offs: 0.21 at <=450 bp (481 first-lien units at exactly 450), 0.33 at <=449, 0.45 (0.16-0.84) at <=400; without HTGC intervals at <=400 include one. At the lowest cut-offs the gap cannot be told from closing.
 - Early panel (8 BDCs, 7 in 2020-22): 2020Q1 fund -16.7, quoted -9.7, unquoted -5.2 cents; 2022Q2 -6.1/-6.1/-0.5. 2019-26 slope ratio 0.40, 0.21 without 2020Q1.
 - New-issue spreads: unquoted slope on the private-spread prediction 0.20 (-0.06 to 0.30), industry 0.01 (-0.03 to 0.06), software spreads -32.9 bp relative in 2026Q1.
 - Merton loan by loan: quoted model 6.9 vs actual 8.0 (correlation 0.29); unquoted 9.9 vs 1.8.
-- Level 3 roll-forward: market-wide slope 0.21; 2026Q1 cross-BDC ratio 0.67 (0.46-0.87), 0.62 with control; read as upper bounds.
+- Level 3 roll-forward: market-wide slope 0.21; 2026Q1 cross-BDC ratio 0.67 (0.46-0.87), 0.62 with control, against 0.43 for the loan panel used the same way; the difference is unexplained (not read as a bound).
 - Interval-fund level tags: 93% of quoted borrowers Level 2, 94% of unquoted Level 3; tag-based ratio 0.23.
 - Dollar gap (par-weighted, par still held): $1.9bn at 2026Q1 (0.1-4.1), 1.5% of NAV; $3.3bn Q2; general move $4.2bn more. Transfer to redeemers $355m (range 62-701), gross of subscriptions.
 
-**Corrected claims:** "calm years" (2022Q2 shows a large move with little response); "do not follow new-issue spreads" (now "only weakly, if at all"); "not explained by spreads" (now "narrows, imprecisely, among low-spread loans"); dollar gap now par-weighted and nets out the general move; transfer is gross; L3 ratios are upper bounds; the 2020/2022 explanation is an untested reading.
+**Corrected claims:** "calm years" (2022Q2 shows a large move with little response); "do not follow new-issue spreads" (now "only weakly, if at all"); "not explained by spreads" (now "narrows, imprecisely, among low-spread loans"); dollar gap now par-weighted and nets out the general move; transfer is gross; L3 vs loan-panel difference reported as unexplained; the 2020/2022 explanation is an untested reading.
 
 **Reproduction caveat:** `make all` does not run `build`; the build outputs used by `results` (`output/tender_summary.csv`, `output/interval_fund_list.csv`, `output/early_coverage.csv`) are committed.
+
+**Final check (2026-12-08, fresh checker).** MAJOR: two bootstrap runs of the same estimates were cited in different places
+(now one run per estimate: the headline from `long_inference.csv`; par, without-BCRED and BCRED-only rows from
+`rv_ratio_subsets.csv`, 2,000 draws); the 2020/2022 earnings reading still stated as fact in places; the Level 3
+"upper bound" was unsupported (now reported as an unexplained gap); "narrows but does not close" overstated (at the
+lowest cut-offs without Hercules the intervals include one). MINOR: seven not eight BDCs in 2020-22; caption 1.7 -> 1.6;
+leave-one-out range had no script (now `code/leave_one_out.py`: BDC 0.17-0.21, quoted borrower 0.17-0.20); new-issue
+spread wording; README limits on 2022; related-work wording. All fixed.

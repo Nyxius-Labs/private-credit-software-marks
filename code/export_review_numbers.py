@@ -70,6 +70,14 @@ for spec, w, lab in [("all 27 BDCs", "unit", "All"), ("all 27 BDCs", "par", "All
     if np.isfinite(r.get("lo_bdc", np.nan)):
         put(f"rs{lab}BdcLo", n(r.lo_bdc)); put(f"rs{lab}BdcHi", n(r.hi_bdc))
     put(f"rs{lab}EssQ", f"{r.ess_sw_quoted:.0f}"); put(f"rs{lab}EssU", f"{r.ess_sw_unquoted:.0f}")
+# One run per estimate: the headline row (unit weights, all 27 BDCs) uses the same draws as long_panel.py's
+# long_inference.csv (2,000 borrower, 4,999 BDC); report that run, not this re-draw (final check, 2026-12-08).
+li = pd.read_csv(OUT / "long_inference.csv")
+put("rsAllLo", n(li.lo.iloc[0])); put("rsAllHi", n(li.hi.iloc[0])); put("rsAllBdcLo", n(li.lo.iloc[1])); put("rsAllBdcHi", n(li.hi.iloc[1]))
+lo1 = pd.read_csv(OUT / "rv_leave_one_out.csv")
+for kind, lab in [("BDC", "Bdc"), ("quoted software borrower", "Bor")]:
+    x = lo1[lo1.kind == kind].ratio
+    put(f"loo{lab}Lo", n(x.min())); put(f"loo{lab}Hi", n(x.max())); put(f"loo{lab}N", str(len(x)))
 put("rsTenN", f"{int(row('ten BDCs with quoted software loans', 'unit').n_bdc)}")
 m = re.search(r"top 5 borrowers hold (\d+)%", log); put("parTopFive", m.group(1))
 ri = pd.read_csv(OUT / "rv_randomization.csv")

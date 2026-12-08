@@ -1,0 +1,84 @@
+drop,kind,ratio
+none,headline,0.183619
+ARCC,BDC,0.20066
+BBDC,BDC,0.195278
+BCRED,BDC,0.203122
+BCSF,BDC,0.185508
+BXSL,BDC,0.196771
+CCAP,BDC,0.201726
+CGBD,BDC,0.171444
+CSWC,BDC,0.186373
+FDUS,BDC,0.177118
+FSK,BDC,0.166544
+GBDC,BDC,0.17716
+GSBD,BDC,0.173335
+HTGC,BDC,0.183533
+KBDC,BDC,0.179979
+MAIN,BDC,0.187502
+MFIC,BDC,0.174764
+MSDL,BDC,0.208729
+NCDL,BDC,0.181722
+NMFC,BDC,0.1827
+OBDC,BDC,0.172076
+OCSL,BDC,0.173645
+OTF,BDC,0.167758
+PFLT,BDC,0.17954
+PSEC,BDC,0.181829
+SLRC,BDC,0.183964
+TCPC,BDC,0.194793
+TSLX,BDC,0.185397
+avalara,quoted software borrower,0.181363
+bcpe pequod buyer,quoted software borrower,0.181578
+bep intermediate holdco,quoted software borrower,0.180589
+boxer parent,quoted software borrower,0.182725
+calabrio,quoted software borrower,0.188361
+clearwater analytics,quoted software borrower,0.180161
+cloud software group,quoted software borrower,0.180397
+cloudera,quoted software borrower,0.183173
+conga,quoted software borrower,0.186842
+connectwise,quoted software borrower,0.182384
+corelogic,quoted software borrower,0.183078
+cornerstone ondemand,quoted software borrower,0.193666
+databricks,quoted software borrower,0.1727
+delta topco,quoted software borrower,0.181372
+disco parent,quoted software borrower,0.181227
+eci macola max holding,quoted software borrower,0.181344
+ellucian holdings,quoted software borrower,0.181641
+ep purchaser,quoted software borrower,0.183346
+epicor software,quoted software borrower,0.181151
+evercommerce solutions,quoted software borrower,0.181467
+finastra usa,quoted software borrower,0.180439
+flash charm,quoted software borrower,0.186728
+gen digital,quoted software borrower,0.180727
+genesys cloud services,quoted software borrower,0.182007
+genuine financial holdings,quoted software borrower,0.179615
+go daddy operating,quoted software borrower,0.180856
+ion platform finance us,quoted software borrower,0.186423
+javelin buyer,quoted software borrower,0.182401
+kaseya,quoted software borrower,0.184086
+knowbe4,quoted software borrower,0.1851
+magenta security holdings,quoted software borrower,0.185045
+mcafee,quoted software borrower,0.179037
+modena buyer,quoted software borrower,0.18523
+perforce software,quoted software borrower,0.189609
+planview parent,quoted software borrower,0.190281
+polaris newco,quoted software borrower,0.18357
+project alpha intermediate holding,quoted software borrower,0.191751
+project leopard holdings,quoted software borrower,0.201969
+proofpoint,quoted software borrower,0.180609
+pushpay usa,quoted software borrower,0.17811
+quartz acquireco,quoted software borrower,0.18793
+realpage,quoted software borrower,0.179408
+rithum holdings,quoted software borrower,0.18235
+rocket software,quoted software borrower,0.181965
+skopima consilio parent,quoted software borrower,0.186264
+sovos compliance,quoted software borrower,0.182128
+ss c technologies,quoted software borrower,0.180549
+starlight parent,quoted software borrower,0.187207
+storable,quoted software borrower,0.181795
+symplr software,quoted software borrower,0.193316
+trio bidco,quoted software borrower,0.181776
+vision solutions,quoted software borrower,0.187586
+vs buyer,quoted software borrower,0.183115
+xplor t1,quoted software borrower,0.182819
+zodiac purchaser,quoted software borrower,0.183481
