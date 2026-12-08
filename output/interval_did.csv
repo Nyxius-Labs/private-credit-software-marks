@@ -1,0 +1,7 @@
+spec,n,n_sw_priced,sw_priced_borrowers,bdcs_sw_priced,b_unpriced,se_unpriced,b_priced,ratio,lo,hi,draws,note
+"all units, priced = bank-loan fund price (headline definition)",4727,73,55,10,-0.976938,0.297631,-5.32045,0.183619,0.076619,0.354394,1000,
+"interval-held borrowers, priced = bank-loan fund price",1914,57,41,10,-1.293958,0.427271,-5.902421,0.219225,0.086902,0.462719,1000,
+"interval-held borrowers, priced = N-PORT Level 2 tag",1914,63,45,12,-1.298679,0.430483,-5.559302,0.233605,0.091412,0.471064,1000,
+"interval-held, not bank-loan-fund quoted, priced = N-PORT Level 2 tag",1711,8,6,5,-1.28406,0.432343,-4.015267,0.319795,0.073233,2.096076,1000,
+"all units, priced = bank-loan fund price or interval-fund Level 2 tag",4727,81,61,12,-0.952134,0.298505,-5.240799,0.181677,0.071393,0.349312,1000,
+quoted vs unquoted that interval funds tag Level 3,1982,73,55,10,-1.292911,0.432513,-5.324518,0.242822,0.105233,0.505738,1000,unpriced group limited to interval-fund Level 3 borrowers

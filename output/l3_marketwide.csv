@@ -1,0 +1,35 @@
+sample,window,index,outcome,quarters,slope,lo,hi,n_up,slope_up,up_lo,up_hi,n_down,slope_down,down_lo,down_hi
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 return, value-weighted",16,0.208629,-0.019618,0.349891,10,0.217927,-0.198548,0.77108,6,0.205372,-0.721192,0.452774
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 return, equal-weighted",16,0.243818,0.033022,0.385644,10,0.213436,-0.1906,0.65636,6,0.25446,-0.267337,0.473975
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 unrealized only, value-weighted",16,0.230289,-0.021827,0.389625,10,0.288469,-0.209487,0.950271,6,0.20991,-1.036703,0.46565
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 return, value-weighted",16,0.210413,-0.056831,0.342786,8,0.128925,-0.437711,0.429455,8,0.247773,-0.181706,0.479726
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 return, equal-weighted",16,0.248814,0.011044,0.365408,8,0.196619,-0.242855,0.598795,8,0.272744,-0.147354,0.854791
+all,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 unrealized only, value-weighted",16,0.231165,-0.088516,0.367619,8,0.096721,-0.605205,0.370543,8,0.292804,-0.143981,0.635954
+all,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 return, value-weighted",27,0.382818,0.184714,0.496588,15,0.215344,0.119318,0.752948,12,0.443611,0.087344,0.51709
+all,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 return, equal-weighted",27,0.423665,0.240293,0.523922,15,0.292384,0.191743,0.767054,12,0.47132,0.084483,0.53759
+all,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 unrealized only, value-weighted",27,0.394015,0.206038,0.511061,15,0.264355,0.15684,0.953891,12,0.441081,0.088817,0.502839
+all,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 return, value-weighted",25,0.302718,0.182044,0.569849,14,0.661132,0.17782,0.947186,11,0.167236,-0.274319,0.42028
+all,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 return, equal-weighted",25,0.322952,0.189734,0.566704,14,0.674423,0.125851,0.889539,11,0.190094,-0.365771,0.421329
+all,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 unrealized only, value-weighted",25,0.35312,0.207929,0.667743,14,0.849582,0.412932,1.106712,11,0.165454,-0.295459,0.364614
+all,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 return, value-weighted",11,0.402273,0.100927,0.547896,5,0.076592,-0.069768,1.058448,6,0.531686,0.247591,2.073274
+all,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 return, equal-weighted",11,0.444935,0.182865,0.578328,5,0.149646,0.038438,1.042896,6,0.562272,0.286153,1.262613
+all,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 unrealized only, value-weighted",11,0.411064,0.158399,0.587982,5,0.152992,-0.015884,1.052683,6,0.513613,0.220368,2.557885
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 return, value-weighted",16,0.21655,-0.006063,0.359327,10,0.259752,-0.234471,0.899173,6,0.201418,-0.84511,0.471759
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 return, equal-weighted",16,0.229939,0.026288,0.358741,10,0.197801,-0.202349,0.616491,6,0.241196,-0.189412,0.669968
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"Level 3 unrealized only, value-weighted",16,0.243553,-0.001047,0.400877,10,0.318883,-0.253387,1.048227,6,0.217168,-1.095424,0.487669
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 return, value-weighted",16,0.200964,-0.132812,0.329517,8,0.090031,-0.596697,0.365079,8,0.251825,-0.233445,0.510708
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 return, equal-weighted",16,0.218738,-0.018312,0.329399,8,0.134147,-0.277734,0.393172,8,0.25752,-0.258653,0.964674
+main27,"2022Q4-2026Q3 (16 quarters, as the loan panel)",quoted BDC borrowers (long_aggregate),"Level 3 unrealized only, value-weighted",16,0.225529,-0.119676,0.359794,8,0.037205,-0.833008,0.311619,8,0.311871,-0.090168,0.652284
+main27,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 return, value-weighted",27,0.381119,0.179892,0.494644,15,0.226286,0.133068,0.797679,12,0.437323,0.085387,0.508993
+main27,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 return, equal-weighted",27,0.418397,0.222554,0.521265,15,0.302714,0.194326,0.800267,12,0.46039,0.029369,0.532865
+main27,2020Q1-2026Q3 (with COVID),all-loans fund index,"Level 3 unrealized only, value-weighted",27,0.393237,0.206146,0.514976,15,0.268672,0.156657,0.989215,12,0.438455,0.086561,0.506288
+main27,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 return, value-weighted",25,0.299064,0.161658,0.566104,14,0.689475,0.215366,1.038414,11,0.151487,-0.277776,0.424146
+main27,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 return, equal-weighted",25,0.304595,0.168657,0.57419,14,0.701466,0.108434,0.950038,11,0.154575,-0.342912,0.413407
+main27,2020Q3-2026Q3 (without 2020Q1-Q2),all-loans fund index,"Level 3 unrealized only, value-weighted",25,0.350881,0.201056,0.683736,14,0.864275,0.451048,1.141256,11,0.156815,-0.274991,0.368501
+main27,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 return, value-weighted",11,0.401265,0.108752,0.547256,5,0.076856,-0.066319,0.914281,6,0.530174,0.24146,1.912748
+main27,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 return, equal-weighted",11,0.442253,0.177747,0.571897,5,0.143025,0.02639,0.775004,6,0.561156,0.263114,1.613589
+main27,2020Q1-2022Q3 (before the loan panel),all-loans fund index,"Level 3 unrealized only, value-weighted",11,0.409896,0.160396,0.616297,5,0.153442,-0.006345,1.283224,6,0.511803,0.217462,1.648497
+loan panel,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,loan panel: quoted marks (non-software),16,0.970668,0.625445,1.173547,10,0.883762,-0.158274,1.918241,6,1.001108,-0.1271,1.262977
+loan panel,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,loan panel: unquoted marks (non-software),16,0.020151,-0.201298,0.088914,10,-0.179265,-0.64762,0.289146,6,0.090001,-0.670114,0.211607
+loan panel,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"loan panel: all units, all liens (par-weighted)",16,0.253572,-0.016309,0.371247,10,0.116498,-0.483129,0.767498,6,0.301585,-0.600819,0.493434
+loan panel,"2022Q4-2026Q3 (16 quarters, as the loan panel)",all-loans fund index,"loan panel: unquoted units, all liens and sectors",16,0.17847,-0.069825,0.283817,10,0.022683,-0.555906,0.629779,6,0.233037,-0.496927,0.428102

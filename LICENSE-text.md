@@ -2,7 +2,7 @@
 
 The code in `code/` and the `Makefile` are under the MIT License (`LICENSE`).
 
-The paper (`paper/`), the article (`writeup.md`), the thread (`x_thread.md`), the figures (`figures/`) and the derived
+The paper (`paper/`), the article (`writeup.md`), the figures (`figures/`) and the derived
 tables in `output/` are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 

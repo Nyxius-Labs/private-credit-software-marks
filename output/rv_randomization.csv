@@ -1,0 +1,11 @@
+sample,statistic,observed,p_two_sided,null_2_5,null_97_5,reps
+all 27 BDCs,quoted minus unquoted software effect (DiD),-4.343512,0.0001,-2.083558,0.305599,10000
+all 27 BDCs,"quoted minus unquoted, software units only",-6.026739,0.0001,-1.465363,1.359502,10000
+BCRED only,quoted minus unquoted software effect (DiD),-4.667548,0.0001,-2.172209,2.003567,10000
+BCRED only,"quoted minus unquoted, software units only",-6.176806,0.0001,-2.098145,1.912327,10000
+without BCRED,quoted minus unquoted software effect (DiD),-3.947785,0.007199,-3.110563,1.620541,10000
+without BCRED,"quoted minus unquoted, software units only",-5.826148,0.0002,-2.363004,1.483228,10000
+"all 27 BDCs, borrower-level permutation",quoted minus unquoted software effect (DiD),-4.343512,0.0001,-2.17567,1.605584,10000
+"all 27 BDCs, borrower-level permutation","quoted minus unquoted, software units only",-6.026739,0.0001,-2.06454,1.451838,10000
+"without BCRED, borrower-level permutation",quoted minus unquoted software effect (DiD),-3.947785,0.034297,-4.121608,2.939503,10000
+"without BCRED, borrower-level permutation","quoted minus unquoted, software units only",-5.826148,0.003,-3.862149,2.601433,10000

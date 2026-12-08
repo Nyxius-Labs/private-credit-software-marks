@@ -1,0 +1,6 @@
+series,slope,lo,hi,quarters
+"unquoted, rises",-0.004536,-0.505956,0.239713,8
+"unquoted, falls",0.059482,-0.547095,0.153666,8
+"quoted, rises",1.120946,0.863675,1.562837,8
+"quoted, falls",0.973507,0.616802,1.075485,8
+"unquoted, falls minus rises",0.064018,-0.726969,0.657656,16

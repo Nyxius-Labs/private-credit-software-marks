@@ -1,0 +1,737 @@
+ticker,period,ok,begin_mismatch,l3_gt_total,gain_vs_income,gain_inconsistent,l3_vs_hier,begin_from_hier,gain_rule,status
+ADS,2022-03-31,False,False,False,False,False,False,False,"usgaap-as-realized+unreal;xbrl/html disagree, no income figure (excluded)",no Level 3 start value
+ADS,2022-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2022-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2022-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2023-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2023-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2023-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2023-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2024-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2024-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2024-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2024-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2025-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2025-06-30,True,False,False,False,False,False,False,html:3m table,ok
+ADS,2025-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2025-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2026-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2026-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ADS,2026-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ARCC,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+ARCC,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+ARCC,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+ARCC,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+ARCC,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+ARCC,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+ARCC,2021-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+ARCC,2021-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+ARCC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2024-12-31,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+ARCC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ARCC,2026-06-30,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+ARCC,2026-09-30,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+ASIF,2022-12-31,False,False,False,False,False,False,False,,no Level 3 start value
+ASIF,2023-03-31,False,False,False,True,False,False,False,real+unreal,failed validation
+ASIF,2023-06-30,False,False,False,True,False,False,False,real+unreal,failed validation
+ASIF,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2025-03-31,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+ASIF,2025-06-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+ASIF,2025-09-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+ASIF,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2026-06-30,True,False,False,False,False,False,False,real+unreal,ok
+ASIF,2026-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BBDC,2021-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+BBDC,2021-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2022-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2022-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2022-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2022-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2023-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2023-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2023-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2023-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2024-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BBDC,2024-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+BBDC,2024-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2024-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2025-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BBDC,2025-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2025-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2025-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+BBDC,2026-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BBDC,2026-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+BBDC,2026-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCRED,2021-03-31,False,False,False,False,False,False,False,html:3m table,no Level 3 start value
+BCRED,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+BCRED,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2026-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BCRED,2026-09-30,True,False,False,False,False,False,False,html:3m table,ok
+BCSF,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BCSF,2020-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2020-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BCSF,2021-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2021-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2021-12-31,False,False,False,False,False,False,False,,no Level 3 gain fact
+BCSF,2022-03-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2022-06-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2022-09-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+BCSF,2022-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2023-03-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2023-06-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2023-09-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2023-12-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2024-03-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2024-06-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2024-09-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2024-12-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2025-03-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2025-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+BCSF,2025-09-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2025-12-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2026-03-31,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2026-06-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BCSF,2026-09-30,True,False,False,False,False,False,False,ext-as-realized+unreal,ok
+BXSL,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BXSL,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+BXSL,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+BXSL,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+BXSL,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+BXSL,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2026-06-30,True,False,False,False,False,False,False,real+unreal,ok
+BXSL,2026-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CCAP,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+CCAP,2020-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2020-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+CCAP,2021-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2021-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2021-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2022-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2022-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2022-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2022-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2023-03-31,True,False,False,False,False,False,False,html:3m table,ok
+CCAP,2023-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2023-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2023-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2024-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2024-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2024-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2024-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2025-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2025-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2025-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2025-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+CCAP,2026-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2026-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CCAP,2026-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+CGBD,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+CGBD,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+CGBD,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2021-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+CSWC,2021-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2022-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2022-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2022-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2022-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2023-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2023-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2023-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2023-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2024-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2024-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2024-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2024-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2025-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2025-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2025-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2025-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2026-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2026-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+CSWC,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+FDUS,2021-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+FDUS,2021-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+FDUS,2022-03-31,False,False,False,False,False,False,False,usgaap-total:realized-only(excluded),no Level 3 gain fact
+FDUS,2022-06-30,False,False,False,False,False,False,False,usgaap-total:realized-only(excluded),no Level 3 gain fact
+FDUS,2022-09-30,False,False,False,False,False,False,False,usgaap-total:realized-only(excluded),no Level 3 gain fact
+FDUS,2022-12-31,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+FDUS,2023-03-31,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+FDUS,2023-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2023-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2023-12-31,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+FDUS,2024-03-31,False,True,False,False,False,False,False,html:3m table,failed validation
+FDUS,2024-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2024-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2024-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+FDUS,2025-03-31,False,True,False,False,False,False,False,html:3m table,failed validation
+FDUS,2025-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2025-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2025-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2026-03-31,False,True,False,False,False,False,False,html:3m table,failed validation
+FDUS,2026-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FDUS,2026-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+FSK,2020-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2020-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+FSK,2021-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2021-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2022-06-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+FSK,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+FSK,2026-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+FSK,2026-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2019-12-31,True,False,False,False,False,False,False,html:3m table,ok
+GBDC,2020-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2020-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2020-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2020-12-31,True,False,False,False,False,False,False,html:3m table,ok
+GBDC,2021-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2021-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2021-09-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GBDC,2026-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GBDC,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+GCRED,2023-06-30,False,False,False,False,False,False,False,,no Level 3 start value
+GCRED,2023-09-30,False,False,False,False,False,False,True,real+unreal,no Level 3 start value
+GCRED,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+GCRED,2026-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+GCRED,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+GSBD,2022-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+GSBD,2022-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2023-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2023-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2023-09-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2023-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2024-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2024-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+GSBD,2024-09-30,False,False,False,False,True,False,True,usgaap-total,failed validation
+GSBD,2024-12-31,True,False,False,False,False,False,True,usgaap-total,ok
+GSBD,2025-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+GSBD,2025-06-30,True,False,False,False,False,False,True,usgaap-as-realized+unreal,ok
+GSBD,2025-09-30,True,False,False,False,False,False,True,usgaap-as-realized+unreal,ok
+GSBD,2025-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+GSBD,2026-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+GSBD,2026-06-30,True,False,False,False,False,False,True,usgaap-as-realized+unreal,ok
+GSBD,2026-09-30,True,False,False,False,False,False,True,usgaap-as-realized+unreal,ok
+HLEND,2022-03-31,False,False,False,False,False,False,False,html:3m table,no Level 3 start value
+HLEND,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+HLEND,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+HLEND,2026-09-30,True,False,False,False,False,False,False,html:3m table,ok
+HTGC,2021-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+HTGC,2021-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+HTGC,2022-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+HTGC,2022-06-30,False,False,False,True,False,False,False,usgaap-total,failed validation
+HTGC,2022-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+HTGC,2022-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+HTGC,2023-03-31,False,False,False,False,True,False,False,usgaap-total,failed validation
+HTGC,2023-06-30,False,False,False,False,True,False,False,usgaap-total,failed validation
+HTGC,2023-09-30,False,False,False,False,True,False,False,usgaap-total,failed validation
+HTGC,2023-12-31,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2024-03-31,True,False,False,False,False,True,False,usgaap-total,ok
+HTGC,2024-06-30,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2024-09-30,True,False,False,False,False,True,False,usgaap-total,ok
+HTGC,2024-12-31,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2025-03-31,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2025-06-30,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2025-09-30,False,False,False,False,True,True,False,usgaap-total,failed validation
+HTGC,2025-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+HTGC,2026-03-31,False,False,False,False,True,False,False,usgaap-total,failed validation
+HTGC,2026-06-30,False,False,False,False,True,False,False,usgaap-total,failed validation
+HTGC,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+KBDC,2021-03-31,False,False,False,False,False,False,False,html:3m table,no Level 3 start value
+KBDC,2021-06-30,False,True,False,False,False,False,False,html:3m table,failed validation
+KBDC,2021-09-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2021-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+KBDC,2022-03-31,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2022-06-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2022-09-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2022-12-31,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2023-03-31,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2023-06-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2023-09-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2023-12-31,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2024-03-31,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2024-06-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2024-09-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2024-12-31,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2025-03-31,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2025-06-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2025-09-30,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2025-12-31,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2026-03-31,True,False,False,False,False,False,False,html:3m table,ok
+KBDC,2026-06-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+KBDC,2026-09-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+MAIN,2021-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+MAIN,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2023-03-31,False,False,False,False,True,False,False,real+unreal,failed validation
+MAIN,2023-06-30,False,False,False,False,True,False,False,real+unreal,failed validation
+MAIN,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2025-06-30,False,False,False,False,True,False,False,real+unreal,failed validation
+MAIN,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2025-12-31,False,False,False,False,True,False,False,real+unreal,failed validation
+MAIN,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MAIN,2026-06-30,False,False,False,False,False,False,False,,no Level 3 gain fact
+MAIN,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+MFIC,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2020-12-31,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2021-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+MFIC,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2021-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2021-12-31,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2022-03-31,False,False,False,False,False,False,False,"usgaap-as-realized+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+MFIC,2022-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2022-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2022-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2023-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2023-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2023-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2023-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2024-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2024-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2024-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2024-12-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2025-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2025-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2025-09-30,True,False,False,False,False,False,False,html:3m table,ok
+MFIC,2025-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+MFIC,2026-03-31,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2026-06-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MFIC,2026-09-30,True,False,False,False,False,False,False,usgaap-as-realized+unreal,ok
+MSDL,2020-03-31,False,False,False,False,False,False,False,html:3m table,no Level 3 start value
+MSDL,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+MSDL,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+MSDL,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+MSDL,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+MSDL,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+MSDL,2021-09-30,True,False,False,False,False,False,False,html:3m table,ok
+MSDL,2021-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+MSDL,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2025-12-31,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+MSDL,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2026-06-30,True,False,False,False,False,False,False,real+unreal,ok
+MSDL,2026-09-30,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+NCDL,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NCDL,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+NCDL,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+NMFC,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+NMFC,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+NMFC,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+NMFC,2026-09-30,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2020-12-31,False,False,False,False,False,False,False,,no Level 3 start value
+OBDC,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OBDC,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OBDC,2026-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+OBDC,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+OCIC,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OCIC,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OCIC,2021-09-30,True,False,False,False,False,False,False,html:3m table,ok
+OCIC,2021-12-31,False,False,False,False,False,False,False,,no Level 3 start value
+OCIC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCIC,2026-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+OCIC,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+OCSL,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2020-09-30,False,True,False,False,False,False,False,html:3m table,failed validation
+OCSL,2020-12-31,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2021-09-30,False,True,False,False,False,False,False,html:3m table,failed validation
+OCSL,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2022-09-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+OCSL,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2023-09-30,False,False,False,False,True,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+OCSL,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2024-09-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+OCSL,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2025-09-30,False,False,False,False,False,False,False,"real+unreal;xbrl/html disagree, no income figure (excluded)",failed validation
+OCSL,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OCSL,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OCSL,2026-09-30,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+OTF,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+OTF,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2021-09-30,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2021-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+OTF,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2022-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2023-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2023-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2023-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2025-09-30,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+OTF,2026-06-30,True,False,False,False,False,False,False,html:3m table,ok
+OTF,2026-09-30,True,False,False,False,False,False,False,html:3m table,ok
+PFLT,2022-09-30,False,False,False,False,False,False,False,,no Level 3 start value
+PFLT,2022-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2023-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2023-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2023-09-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2023-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2024-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2024-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2024-09-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2024-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2025-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2025-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2025-09-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2025-12-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2026-03-31,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2026-06-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PFLT,2026-09-30,False,False,False,False,False,False,True,,no Level 3 gain fact
+PSEC,2020-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2020-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+PSEC,2020-12-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2021-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2021-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2021-09-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2021-12-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2022-03-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2022-06-30,True,False,False,False,False,False,False,ext-total,ok
+PSEC,2022-09-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2022-12-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2023-03-31,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2023-06-30,True,False,False,False,False,False,False,html:ytd-diff,ok
+PSEC,2023-09-30,True,False,False,False,False,False,False,html:3m table,ok
+PSEC,2023-12-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2024-03-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2024-06-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2024-09-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2024-12-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2025-03-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2025-06-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2025-09-30,True,False,False,False,False,False,False,html:3m table,ok
+PSEC,2025-12-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2026-03-31,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2026-06-30,True,False,False,False,False,False,False,real+unreal,ok
+PSEC,2026-09-30,True,False,False,False,False,False,False,real+unreal,ok
+SLRC,2021-12-31,False,False,False,False,False,False,False,,no Level 3 start value
+SLRC,2022-06-30,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2022-09-30,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2022-12-31,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2023-03-31,True,False,False,False,False,False,False,html:3m table,ok
+SLRC,2023-06-30,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2023-09-30,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2023-12-31,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2024-03-31,True,False,False,False,False,False,False,html:3m table,ok
+SLRC,2024-06-30,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2024-09-30,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2024-12-31,False,False,True,False,False,True,False,usgaap-as-unrealized+real,failed validation
+SLRC,2025-03-31,True,False,False,False,False,False,False,html:3m table,ok
+SLRC,2025-06-30,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2025-09-30,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2025-12-31,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2026-03-31,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2026-06-30,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+SLRC,2026-09-30,True,False,False,False,False,True,False,usgaap-as-unrealized+real,ok
+TCPC,2021-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2021-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2022-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2022-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2022-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2022-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2023-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2023-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2023-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2023-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2024-03-31,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2024-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2024-09-30,True,False,False,False,False,False,False,usgaap-total,ok
+TCPC,2024-12-31,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2025-03-31,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2025-06-30,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2025-09-30,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2025-12-31,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2026-03-31,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2026-06-30,True,False,False,False,False,False,True,usgaap-total,ok
+TCPC,2026-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2020-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2020-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2020-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2021-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2021-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2021-09-30,False,False,False,False,False,False,False,"usgaap-total;xbrl/html disagree, no income figure (excluded)",failed validation
+TSLX,2021-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TSLX,2022-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2022-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2022-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2022-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TSLX,2023-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2023-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2023-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2023-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TSLX,2024-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2024-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2024-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2024-12-31,False,False,False,False,True,False,False,usgaap-total,failed validation
+TSLX,2025-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2025-06-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2025-09-30,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2025-12-31,True,False,False,False,False,False,False,usgaap-total,ok
+TSLX,2026-03-31,True,False,False,False,False,False,False,html:3m table,ok
+TSLX,2026-06-30,True,False,False,False,False,False,False,usgaap-total,ok
+TSLX,2026-09-30,True,False,False,False,False,False,False,usgaap-total,ok

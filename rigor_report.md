@@ -109,3 +109,24 @@ The Reproducer rebuilt everything from `data/raw` (`make build`, `make results`,
 - The BDC-level Level 2 share comparison (pooled Level 2 share close to the quoted share; correlation 0.94 across BDCs) is from an auditor script (`.audit/skepticA/lv2.py`), not part of the pipeline; the paper states the relation only qualitatively.
 - Whether syndicated loan prices are the right benchmark for private loans cannot be tested with these data; the paper states this as a limit.
 - The hand-check of missed matches (about a tenth of matched FV) is from the Methods Validator's manual review, not a pipeline output.
+
+## Review round of 2026-12-07/08 (outside reviews of the SSRN paper and BIG.AI abstract)
+
+**Verdict: PASS after fixes.** Reduced audit: Reproducer, Methods Validator, Skeptic A and Claims-and-Citations, then
+one re-check round (Claims re-checker, Methods/Skeptic re-checker). No MAJOR finding is open.
+
+**Headline unchanged:** ratio 0.18 (borrower bootstrap 0.07-0.34, BDC bootstrap 0.08-0.57).
+
+**New results (real runs, `output/`):**
+- Randomization inference: p = 0.0001 within BDC x sector (minimum for 10,000 draws), 0.007 without BCRED; by borrower 0.0001 and 0.034 without BCRED.
+- Spread cut-offs: 0.21 at <=450 bp (481 first-lien units at exactly 450), 0.33 at <=449, 0.45 (0.16-0.84) at <=400; without HTGC intervals at <=400 include one. The gap narrows, imprecisely, among the lowest-spread loans.
+- Early panel (8 BDCs, 7 in 2020-22): 2020Q1 fund -16.7, quoted -9.7, unquoted -5.2 cents; 2022Q2 -6.1/-6.1/-0.5. 2019-26 slope ratio 0.40, 0.21 without 2020Q1.
+- New-issue spreads: unquoted slope on the private-spread prediction 0.20 (-0.06 to 0.30), industry 0.01 (-0.03 to 0.06), software spreads -32.9 bp relative in 2026Q1.
+- Merton loan by loan: quoted model 6.9 vs actual 8.0 (correlation 0.29); unquoted 9.9 vs 1.8.
+- Level 3 roll-forward: market-wide slope 0.21; 2026Q1 cross-BDC ratio 0.67 (0.46-0.87), 0.62 with control; read as upper bounds.
+- Interval-fund level tags: 93% of quoted borrowers Level 2, 94% of unquoted Level 3; tag-based ratio 0.23.
+- Dollar gap (par-weighted, par still held): $1.9bn at 2026Q1 (0.1-4.1), 1.5% of NAV; $3.3bn Q2; general move $4.2bn more. Transfer to redeemers $355m (range 62-701), gross of subscriptions.
+
+**Corrected claims:** "calm years" (2022Q2 shows a large move with little response); "do not follow new-issue spreads" (now "only weakly, if at all"); "not explained by spreads" (now "narrows, imprecisely, among low-spread loans"); dollar gap now par-weighted and nets out the general move; transfer is gross; L3 ratios are upper bounds; the 2020/2022 explanation is an untested reading.
+
+**Reproduction caveat:** `make all` does not run `build`; the build outputs used by `results` (`output/tender_summary.csv`, `output/interval_fund_list.csv`, `output/early_coverage.csv`) are committed.

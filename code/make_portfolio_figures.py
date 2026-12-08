@@ -11,6 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import re as _re
+# position count from output/results.md (was hard-coded as 86,463, a pre-audit value)
+N_POS = _re.search(r"Position rows with fair value, cost and principal: ([\d,]+)", (ROOT / "output/results.md").read_text()).group(1)
 OUT = ROOT / "output"
 FIG = ROOT / "figures/portfolio"
 FIG.mkdir(parents=True, exist_ok=True)
@@ -54,7 +57,7 @@ ax.set_ylim(-3.6, 0.8); ax.set_xlim(-0.3, len(q) - 0.4)
 ax.set_ylabel("¢ per $ of par, vs 2025 Q4")
 frame(fig, "Private credit marked software loans down 2¢",
       "Fair value of first-lien loans in 27 BDCs, per dollar of face value",
-      "Source: SEC XBRL schedules of investments, 2025 Q1 to 2026 Q3 (86,463 positions). Par-weighted.",
+      "Source: SEC XBRL schedules of investments, 2025 Q1 to 2026 Q3 (" + N_POS + " positions). Par-weighted.",
       top=0.78, bottom=0.12, tsize=20)
 fig.subplots_adjust(left=0.11)
 fig.savefig(FIG / "fig1_headline_software_marks.png", dpi=150)

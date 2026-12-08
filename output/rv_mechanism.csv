@@ -1,0 +1,14 @@
+test,y,regressors,coef_on,coef,lo,hi,n,r2
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_unquoted,pred,pred,0.202256,-0.059027,0.303339,15.0,0.336027
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_unquoted,fund_quoted,fund_quoted,0.03876,-0.185752,0.109877,15.0,0.040237
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_unquoted,pred+fund_quoted,pred,0.198706,-0.051702,0.312306,15.0,0.363347
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_unquoted,pred+fund_quoted,fund_quoted,0.031999,-0.190216,0.127774,15.0,0.363347
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_quoted,pred,pred,0.149873,-0.885351,1.633705,15.0,0.006342
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_quoted,fund_quoted,fund_quoted,1.020296,0.949783,1.178842,15.0,0.958328
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_quoted,pred+fund_quoted,pred,0.036815,-0.107466,0.423037,15.0,0.958709
+"time series, non-software, quarters 2022Q4-2023Q1 to 2026Q2-2026Q3",mark_quoted,pred+fund_quoted,fund_quoted,1.019044,0.934902,1.213233,15.0,0.958709
+"industry x quarter panel, BDC x quarter FE (industries with >= 15 new tranches in both quarters)",mark_unquoted (unit),pred,pred,0.014344,-0.034763,0.063452,41682.0,
+"industry x quarter panel, BDC x quarter FE (industries with >= 15 new tranches in both quarters)",mark_quoted (unit),pred,pred,-0.154612,-0.302319,-0.006905,3020.0,
+software shock: software minus non-software new-issue spread change since 2025Q4,prediction vs software effects,,2026-03-31,0.987421,-0.976938,-5.32045,,
+software shock: software minus non-software new-issue spread change since 2025Q4,prediction vs software effects,,2026-06-30,1.173929,-1.272845,-8.636691,,
+software shock: software minus non-software new-issue spread change since 2025Q4,prediction vs software effects,,2026-09-30,0.551721,-0.933257,-5.662499,,

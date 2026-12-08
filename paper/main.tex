@@ -7,6 +7,7 @@
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \onehalfspacing
 \input{numbers.tex}
+\input{numbers_review.tex}
 
 \title{Private Credit Marks Without Market Prices}
 \author{Brandon Yee \\ Nyx(ius) Labs}
@@ -16,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Business development companies (BDCs) value most of their loans themselves. We build a loan-level panel of \nBDC{} BDCs from their SEC filings, 2022 to 2026, and match it to the prices that bank-loan mutual funds and ETFs report for the same borrowers. Where a BDC loan has a market price, its mark follows that price almost one for one. Where it has none in our fund data, which is more than nine in ten dollars of lending, marks move little with the loan market: over \mwQuarters{} quarters the par-weighted slope of unquoted marks on quoted loan prices is \mwAllU{}, against \mwAllQ{} for quoted marks (ratio \mwAllRatio{}, 95\% interval \mwAllLo{} to \mwAllHi{}); it is \mwEqU{} when unquoted loans are weighted equally, and \mwLagSumU{} once two lagged quarters are added. The early-2026 selloff in software, set off by AI product launches, gives a sector test. Unquoted software loans were marked down about a fifth as much as quoted software loans held by the same lenders (ratio \qRatioQone{}; 95\% interval \infBorLo{} to \infBorHi{}). The ratio is \rbParRatio{} with par weights and \rbHiRatio{} for loans marked near par; it is imprecise for loans already marked below 97 cents. The unquoted marks had not caught up by September 2026.
+\noindent Business development companies (BDCs) value most of their loans themselves. We build a loan-level panel of \nBDC{} BDCs from their SEC filings, 2022 to 2026, and match it to the prices that bank-loan mutual funds, ETFs and closed-end funds report for the same borrowers. Where a BDC loan has a market price, its mark follows that price almost one for one. Where it has none in our fund data, which is more than nine in ten dollars of lending, marks move little with the loan market: over \mwQuarters{} quarters the par-weighted slope of unquoted marks on quoted loan prices is \mwAllU{}, against \mwAllQ{} for quoted marks (ratio \mwAllRatio{}, 95\% interval \mwAllLo{} to \mwAllHi{}); it is \mwEqU{} when unquoted loans are weighted equally, and \mwLagSumU{} once two lagged quarters are added. The early-2026 selloff in software, set off by AI product launches, gives a sector test. Unquoted software loans were marked down about a fifth as much as quoted software loans held by the same lenders (ratio \qRatioQone{}; 95\% interval \infBorLo{} to \infBorHi{}). The ratio is \rbParRatio{} with par weights and \rbHiRatio{} for loans marked near par; it is imprecise for loans already marked below 97 cents. The unquoted marks had not caught up by September 2026.
 \end{abstract}
 
 \section{Introduction}
@@ -49,7 +50,7 @@ Other work compares marks on the same loan across BDCs and relates the differenc
 
 \subsection{BDC loans}
 
-We take the 26 largest listed BDCs and BCRED, the largest non-traded one, and download every 10-Q and 10-K with a period end from September 2022 to September 2026 from EDGAR: \longFilings{} filings, of which \longFilingsOk{} have an XBRL instance with tagged positions. The 2020 offering reform for closed-end funds required BDCs to tag their financial statements in inline XBRL from August 2022 for those eligible for short-form registration and from February 2023 for the rest, so \longBDCfirst{} BDCs are tagged from 2022Q3 and \longBDCyrtwo{} from 2023Q1 (Appendix Table~\ref{tab:coverage}). Each position is an XBRL context with an investment identifier and tagged values for fair value, cost, principal, spread and paid-in-kind (PIK) rate.
+We take 26 of the largest listed BDCs and BCRED, the largest non-traded one, and download every 10-Q and 10-K with a period end from September 2022 to September 2026 from EDGAR: \longFilings{} filings, of which \longFilingsOk{} have an XBRL instance with tagged positions. The 2020 offering reform for closed-end funds required BDCs to tag their financial statements in inline XBRL from August 2022 for those eligible for short-form registration and from February 2023 for the rest, so \longBDCfirst{} BDCs are tagged from 2022Q3 and \longBDCyrtwo{} from 2023Q1 (Appendix Table~\ref{tab:coverage}). Each position is an XBRL context with an investment identifier and tagged values for fair value, cost, principal, spread and paid-in-kind (PIK) rate.
 
 The XBRL alone is not enough. Most BDCs do not tag the borrower's industry, and many do not tag a usable borrower name. The HTML version of the schedule prints both, as the row label or as section headers above the row. We therefore match each tagged fact to its row in the HTML table and read the row's text and the nearest header rows above it (Appendix~\ref{app:data}). We aggregate positions to \emph{units}: one BDC, one borrower and one lien class, with US-dollar principal and a mark between 2 and 125 cents. Borrowers are matched across BDCs and quarters by a normalized name key. At the end of 2025 there are \nUnits{} units and \nBorrowers{} borrowers (Table~\ref{tab:sample}). The main analysis uses first-lien loans.
 
@@ -213,6 +214,22 @@ Loans that leave a BDC's book are mostly repaid. From 2025Q1 to 2026Q1, \exitPar
 \end{figure}
 
 \input{tab_merton.tex}
+
+\section{Checks added after outside reviews}\label{sec:review}
+
+The fuller version of this paper reports these checks in detail; the numbers come from \texttt{code/review\_tests.py}, \texttt{code/early\_panel.py}, \texttt{code/level3\_tests.py}, \texttt{code/interval\_levels.py} and \texttt{code/dollar\_gap.py}.
+
+\begin{itemize}
+\item \emph{Inference with few treated clusters} \citep{mackinnon2018}. Permuting quote status among loans of the same BDC and sector \riReps{} times gives $p=\riAllDidP{}$ for the observed gap of \riAllDid{} cents, the minimum possible; without BCRED, $p=\riNoBcredDidP{}$. Permuting whole borrowers gives $p=\riBorAllP{}$ (again the minimum) and, without BCRED, $p=\riBorNoBcredP{}$. BCRED alone gives a ratio of \rsBcred{}, the ten BDCs with quoted software loans \rsTen{} (BDC bootstrap up to \rsTenBdcHi{}). We keep unit weights: under par weights five borrowers hold \parTopFive{} percent of quoted software par and the effective number of quoted software loans is \rsAllParEssQ{}.
+\item \emph{Comparability.} Among loans with spreads of at most \sqOneHi{} basis points (\sqOneNq{} of 73 quoted software units) the ratio is \sqOneRatio{}; \scAtFifty{} first-lien units (\scAtFiftyU{} unquoted software) sit at exactly 450, and at most 400 basis points gives \scFourHundred{} (\scFourHundredLo{} to \scFourHundredHi{}), so the gap narrows among the lowest-spread loans. Unquoted software markdowns do not vary with spread (slope \spSlope{} cents per 100 basis points, standard error \spSlopeSe{}). The reweighted ratio (\rwRatio{}) is a diagnostic, not a bound.
+\item \emph{Rises and falls.} The unquoted slope is \udUpU{} in rising quarters and \udDnU{} in falling ones.
+\item \emph{Back to 2019.} For eight large BDCs parsed from HTML (seven with filings in 2020Q1 and 2022Q2), unquoted marks fell \covU{} cents in 2020Q1 when fund prices fell \covFund{} (quoted marks \covQ{}); the 2019--2026 ratio of slopes is \epAllRatio{} (\epAllLo{} to \epAllHi{}), \epNoCovidRatio{} without 2020Q1. In 2022Q2, by contrast, fund prices and quoted marks fell \tzFund{} cents and unquoted marks \tzU{}.
+\item \emph{The quote split.} \ivFunds{} interval and tender-offer fund series tag \ivQLtwoPct{} percent of quoted borrowers they hold as Level~2 and \ivULthreePct{} percent of unquoted ones as Level~3; using their tag gives a ratio of \ivLtwoRatio{}. Reported Level~2 shares are below our quoted shares (pooled over the \ltwoNMain{} main-sample BDCs we could parse, \ltwoMain{} against \ltwoMainQ{} percent).
+\item \emph{Level~3 roll-forward.} Across BDCs the 2026Q1 Level~3 return falls with software share, a ratio to the quoted markdown of \lthTotRatio{} (\lthTotLo{} to \lthTotHi{}), \lthCtlRatio{} controlling for each BDC's unquoted non-software change, an upper bound since Level~3 includes equity; the same cross-BDC regression on our loan panel gives \lthPanURatio{}, because software-heavy BDCs also marked unquoted non-software loans down more.
+\item \emph{Private spreads.} Unquoted marks follow new-issue spreads times a duration of three only weakly (slope \mePredU{}, \mePredULo{} to \mePredUHi{}; across industries \meIndU{}); software new-issue spreads moved \meSwSpread{} basis points relative to other new loans in 2026Q1.
+\item \emph{Merton loan by loan.} Calibrating leverage to each loan's spread, the model gives \mlBaseQ{} cents for quoted software loans (actual \mlQActual{}) and \mlBaseU{} for unquoted ones (actual \mlUActual{}).
+\item \emph{Dollars.} Relative to syndicated prices the par-weighted software gap is \$\gapOne{} billion at 2026Q1 (\gapOnePct{} percent of NAV), net of a general move worth \$\genOne{} billion across all unquoted loans; about \$\trTotal{} million of \$\trRepBn{} billion paid in 2026 tenders by six non-traded BDCs exceeded the syndicated-price value, before netting new subscriptions.
+\end{itemize}
 
 \section{Limits}\label{sec:limits}
 
